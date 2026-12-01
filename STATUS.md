@@ -1,8 +1,14 @@
 # Somnia — current status
-Documentation v0.2.1 integrated locally and reconciled | 1 December 2026 | Base `27f372c92b69a33551f9bbc68bcae762785a384f`
+Documentation v0.2.1 committed | 1 December 2026 | Assignment B1 base `1aa67f826a9076212c0f2e43251c897122aa9aa9`
 
 ## Outcome
-Documentation v0.2.1 (the v0.2 research-design revision plus the D061 flexible-funding amendment) was applied to the local working tree on 1 December 2026 and then reconciled after the research coordinator reviewed the integration report. The changes are unstaged; the user alone reviews, stages, commits and pushes (D041). The foundation implementation is unchanged and remains mock-only; no scientific result exists. The next executable milestone is Codex Assignment B1 (CAD 0): a development-only deterministic scorer and a proposed shared reference-agent contract. Assignment B1 has not started.
+The research lead committed and pushed documentation v0.2.1 at `1aa67f8`. Codex independently checked that local `foundation` and `origin/foundation` point to that commit and began Assignment B1 with a clean checkout.
+
+Assignment B1 implemented the [public checkpoint/restart task](fixtures/development/checkpoint_restart.md), trusted fixture execution and deterministic scoring, and scheduled paired records that retain missing and invalid arms. The interrupted reference and rebuild fixtures passed. The missing-output and duplicate-output fixtures failed on their expected assertions. An unreachable cut produced an invalid result. Two deliberate test mutations (suppressed duplicate and payload assertions in the same process) were caught. The DB-free run passed 35 tests including 30 new evaluator cases. The remaining 96 collected cases require PostgreSQL and were not executed. B1 cost CAD 0 and is pending coordinator and research-lead review.
+
+The coordinator reproduced the original fixture evidence and identified B1-R01, which allowed an execution to be attributed to two planned arms. The correction binds the fixture and full scheduled identity at execution admission and records both identities before scoring. A mismatched arm is invalid, and a pair containing it stays incomplete. Separate scheduled runs still pair normally. The revised DB-free run passed 42 cases, including 37 evaluator cases. Revised artifacts are ready for final review. The binding applies inside the trusted evaluator. Authenticated evidence exchange remains open.
+
+The learning engine remains mock-only. B1 establishes public fixture behavior and supplies a [runner and evaluator contract proposal](contracts/reference-agent-proposal.md) for joint review. EXP-000 and all scientific learning results remain open.
 
 ## Documentation integration and reconciliation (1 December 2026)
 - **Integration.** The package's guarded `apply_documentation.py` verified HEAD `27f372c`, the 19 base file blobs and a clean worktree, ran a read-only dry run, then applied: 15 specifications replaced, RESEARCH_QUESTIONS.md added, append-only addenda added to DECISIONS.md (D050–D061), RESEARCH_JOURNAL.md and BUDGET.md with every previously committed byte preserved, and SHA256SUMS.txt regenerated. Originals were backed up outside the checkout. Report and review ZIP: `Somnia Review\somnia-docs-v0.2.1-27f372c*`.
@@ -10,7 +16,7 @@ Documentation v0.2.1 (the v0.2 research-design revision plus the D061 flexible-f
 - Documentation only: no application code, contract, dependency, migration or test changed; tests not rerun; Docker and the database not started; no model, network or paid calls. Cost CAD 0.
 
 ## Verified checkpoint and provenance
-- HEAD `27f372c92b69a33551f9bbc68bcae762785a384f` (Fix provider request recovery and billing reconciliation); parent `5ac29ee`. Local read-only inspection on 1 December 2026: branch `foundation`, local remote-tracking ref `origin/foundation` at `27f372c` as of the user's last fetch (no remote access was made in the documentation tasks). The coordinator reported identifying the commit through a GitHub connector on 30 November 2026, and the 20 Nov handoff/terminal record confirms the review, commit and push. Old status's pending-push wording is superseded.
+- Application checkpoint `27f372c92b69a33551f9bbc68bcae762785a384f` (Fix provider request recovery and billing reconciliation), parent `5ac29ee`. The next commit, `1aa67f8`, changed documentation only. The coordinator reported identifying the application checkpoint through a GitHub connector on 30 November 2026, and the 20 Nov handoff/terminal record confirms the review, commit and push.
 - [Historical STATUS.md at the pinned checkpoint](https://github.com/Youssef-Boussabah/Somnia/blob/27f372c92b69a33551f9bbc68bcae762785a384f/STATUS.md) (locally: `git show 27f372c:STATUS.md`) and append-only DECISIONS.md/RESEARCH_JOURNAL.md preserve full engineering history. The local 20 Nov `Somnia_Handoff_27f372c(2).md` records post-review facts.
 - Recorded test evidence: Claude reported 101 passed, 0 failed, 0 skipped on full PostgreSQL runs and from extracted review ZIP. Focused tests went from 9 failures before fixes to 20 passes after; five deliberate mutations caught; disposable DB copy migrated with six requests backfilled, zero ledger mismatches/alerts. Codex checked ZIP digest and exercised D049 paths with a database test double; it did not independently rerun pinned PostgreSQL suite. These are reported engineering checks, not research results, and were not rerun during the documentation tasks.
 - Last documented real experimental model spending CAD 0. Under D061 there is no standing project-wide ceiling and no funding allocation has been approved; no provider account balances or API access verified. Last recorded development DB migration 0002; 0003_request_lifecycle tested on disposable copy. The live database was not inspected; verify current migration and backup before live migration; do not assume it was applied.
@@ -28,13 +34,13 @@ Documentation v0.2.1 (the v0.2 research-design revision plus the D061 flexible-f
 | Budget envelopes | Operator-created envelopes with explicit limits (`CAD_MICRO` or `MOCK_MICRO`); no built-in CAD amount; last documented state (20 Nov): no CAD envelope created, live database not inspected since |
 | Reports | CLI and report schema version 2, budget alerts/unresolved requests; not typed dashboard API |
 
-No real provider adapter, semantic embedding, generated-code executor, reference agent, independent benchmark/oracle, independent gate, API/dashboard or sealed evaluation has been demonstrated. No scientific result supports a learning improvement. The 101 tests do not validate any proposed learning algorithm. Mechanisms in EXPERIMENTS.md, SLEEP_ENGINE.md, MEMORY.md and ARCHITECTURE.md beyond this table are proposals.
+The B1 evaluator runs locally authored public fixtures. A real provider adapter, semantic embedding, generated-code executor, reference agent, independent promotion gate, API/dashboard and sealed evaluation remain open. The reported 101 pre-B1 tests and the new B1 checks measure engineering behavior. Scientific learning remains unmeasured. Mechanisms in EXPERIMENTS.md, SLEEP_ENGINE.md, MEMORY.md and ARCHITECTURE.md beyond this table are proposals.
 
 ## Open blockers, ordered by next milestone
 | Blocker | Owner / resolution |
 |---|---|
-| Reference agent/scorer contract | Codex Assignment B1 + Claude Code joint review, public development examples only |
-| Objective task/oracle fixtures and paired records | Codex Assignment B1; trusted fixtures before sandbox |
+| Reference agent/scorer contract | B1 draft ready for Claude Code and coordinator joint review |
+| Objective task/oracle integration | Public B1 fixtures and paired records implemented. Real runner and private evaluator integration remain open |
 | Generated-code execution isolation | Claude Code sandbox + Codex review; adversarial containment tests |
 | Private evaluation retrieval, logs and provider gateway | Joint interface work, Codex owns evaluator; no full task/prompt leakage to learner ledger |
 | Independent digest/receipt trust and bounded gate feedback | Evaluator-owned manifest/receipt channel; contract change and validation required |
@@ -47,4 +53,4 @@ No real provider adapter, semantic embedding, generated-code executor, reference
 | Comparator reproduction/license, actual difficulty/sample size/utility | Codex and coordinator; source verification first, then pilot and source audit |
 
 ## Next gate
-User reviews the integrated and reconciled documentation (both reports and review ZIPs in `Somnia Review`) and commits it. Then Codex Assignment B1 (CAD 0, not started): independently author one public restart/checkpoint task, run trusted reference/fault fixtures, show valid and incomplete paired scoring, propose shared public input/result contracts. Review Assignment B1 before integrating real generated-code execution. See HANDOFFS.md. Preserve BUDGET.md, DECISIONS.md and RESEARCH_JOURNAL.md history. No paid run, sealed-task generation or frontend launch authorized.
+Coordinator and research lead review B1's report and review ZIP in `Somnia Review`. Claude Code and the coordinator jointly review the draft interface before the separately scoped A2 runner, sandbox and manifest work. See HANDOFFS.md.
