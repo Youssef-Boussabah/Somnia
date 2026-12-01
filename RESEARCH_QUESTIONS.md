@@ -1,0 +1,76 @@
+# Somnia — open research questions and resolution register
+v0.2.1 | 30 November 2026, reconciled 1 December 2026 | Live register; hypotheses are not answers
+
+Purpose: preserve unresolved issues rather than hold documentation hostage to empirical uncertainty. IDs A/B/C match the design-review discussion; E questions capture engineering blockers and D questions refine diagnostics. Question IDs use two digits (B01, D01, E07); they are distinct from work assignments (Assignment B1, HANDOFFS.md), EXP-002 conditions (condition B1, EXPERIMENTS.md) and decision IDs (D001–D061). Status **design proposed** means a testable starting policy exists, not that research is solved. **Open** requires evidence. Close only with linked dated evidence, effect/limitations, owner, decision update if relevant. No final assessment leakage or new spend authorization. Review at milestone gates; keep negative/inconclusive results.
+
+## A — Design review outcomes (all eight discussed)
+| ID | Question | Current proposed resolution / remaining work | Owner / gate |
+|---|---|---|---|
+| A01 | Distinct contribution vs prior art? | Candidate references suggest strong overlap, but none is verified yet (correction 1 Dec 2026, RESEARCH.md); precise novelty open. Verify sources, then pin/audit/reproduce comparators and update claim; RQ B04/C03. | Coordinator + Codex, before claims |
+| A02 | Trigger/terminate sleep? | Explicit experimental trigger; conditional stop/defer; compare timing later. | Claude, EXP-000; C06 |
+| A03 | Prioritize learning? | Auditable ordinal heuristic, same eligible menu and fixed control; calibrate thresholds on dev. | Claude + Codex, B04 |
+| A04 | Expand knowledge scope? | Preserve specifics; cross-instance replay and boundary tests. Evidence needed. | Claude, B05/B07 |
+| A05 | Retrieve/trust/maintain? | Scope filter, unknown applicability, versioning/rollback, raw vs combined tests. | Claude, B06/B08/D03 |
+| A06 | Experimental contract? | EXP-000/001/002 design, M3/M2 primary mechanism; freeze after pilot. | Codex, B09 |
+| A07 | Independent evaluator communication? | Private scoring/retrieval/requests, bounded gate receipt, trusted export; not implemented. | Joint, E02–E08 |
+| A08 | Roadmap/publication? | Gate-driven working days, transparent report and evidence-led publication. | Research lead/coordinator |
+
+## B — Implementation and pilot questions
+| ID | Open question / competing explanation | Resolution criterion | Owner / phase |
+|---|---|---|---|
+| B01 | Which target/optimizer model? Too weak vs ceiling vs cost. | Verified model access/prices/limits; same public dev tasks, tool/schema success, direct supplied-skill use, cost, variability; choose one before pilot, not favorable treatment delta. | Coordinator/user + Codex, EXP-000 |
+| B02 | Appropriate difficulty and domains? | Dev baseline not floor/ceiling; reference solvable, independent roots, varied semantics, public contracts. | Codex, EXP-000 |
+| B03 | Valid hypotheses/scenarios? | Reference/mutation/reachability/repeat checks; report invalid rate and cause; independent oracle. | Joint, EXP-000 |
+| B04 | Does adaptive acquisition beat fixed/replay? | M3−M2 paired contrast with matched menu/allowance, actual usage/uncertainty; M2−M1 secondary. | Codex, EXP-001 |
+| B05 | How much evidence to promote? | Predefined validation/retention/boundaries; calibrate repeat count, thresholds, query budget; measure later harm without using sealed results for tuning. | Codex, pilot |
+| B06 | Raw vs distilled vs combined memory? | Matched context/online allowances, independent transfer and retrieval diagnostics; report losses and costs. | Codex, EXP-001 follow-up |
+| B07 | Structural rehearsal/abstraction improves transfer? | Root-disjoint tasks and changed causal assumptions vs repeated practice; same resources. | Codex, mechanism follow-up |
+| B08 | Does agent use correct knowledge? | Direct-injection and withdrawal on reserved dev tasks, trace and objective outcome; separate acquisition/retrieval/utilization. | Joint, EXP-000/pilot |
+| B09 | Sample size, meaningful effect, learning-run variability? | Pilot cost/variance, root and run dependence, prespecified power/precision and analysis. If infeasible label exploratory. | Codex, before final freeze |
+| B10 | Real cost of useful cycle? | Actual all-in CAD/usage, retries/invalids/validation included, high-cost pilot estimate and protected final allowance. | Coordinator + Codex, pilot |
+
+## C — Long-term research (do not block feasibility)
+| ID | Question | Possible resolving study |
+|---|---|---|
+| C01 | Accumulate improvement over many cycles without forgetting? | Prequential development streams with retention panels, frozen independent checkpoints; compare fixed memory and continual methods |
+| C02 | Discover unencountered weaknesses? | Reserved underassessed capabilities, rare cases and decoys; compare exploratory and failure-driven policies |
+| C03 | Learn how to learn? | Fixed vs adapted priority/stop policies on independent runs, credit assignment, untouched streams |
+| C04 | Cross-model transfer? | Same learned artifact with different calibrated model/harness; separate transfer vs utilization |
+| C05 | Learn retain/forget/revalidate? | Utility-aware vs age/frequency maintenance, rare high-impact knowledge, compaction/withdrawal |
+| C06 | Sleep vs immediate/on-demand? | Matched total resource/access, online latency and quality, task recurrence/predictability |
+| C07 | Can learned world models support useful simulated practice? | Calibrate simulation fidelity against real execution, prevent self-confirming synthetic experience |
+| C08 | Consolidate verified knowledge into weights without forgetting? | Separate open-weight fine-tuning study, matched datasets/compute, held-out and retention; not authorized v0.1 |
+| C09 | Generalize across domains? | Real repos/tool/research environments after controlled reference agent; domain-specific oracles and replicated transfer |
+
+## D — Diagnostic and methodological refinements
+| ID | Question | Evidence to seek |
+|---|---|---|
+| D01 | Is new evidence causal, or extra compute/pretrained elicitation? | Evidence withdrawal, opposite-world correct observations, strong supplied checklist, compute-matched reasoning |
+| D02 | Learn from successes vs failures and when to stop? | Contrast matched outcome mixtures and safe fallback cases; measure redundancy and invalid discoveries |
+| D03 | Detect false/unknown applicability and interacting skills? | Boundaries/changed semantics, direct probe, whole-set with/without and retention; calibrate confidence |
+| D04 | Can compression preserve performance? | Paired frozen before/after, raw support accessible within same context |
+| D05 | Is priority utility estimable before investigation? | Log ordinal estimates and realized independent outcomes; calibration, strong static/cheap alternatives; no invented probabilities |
+| D06 | Exploration/exploitation/maintenance balance? | Fixed policy variants and independent streams; rare high-value tasks vs obsession with unlearnable weakness |
+| D07 | What is scientifically novel relative to full prior art? | Mechanism-level table, pinned code/license and reproducible comparison; no universal first claim |
+| D08 | Does skill count/context growth cause interference? | Multi-skill interaction and retrieval stress under equal context, rollback evidence |
+
+## E — Engineering and feasibility blockers
+| ID | Blocker | Resolve before / test | Owner |
+|---|---|---|---|
+| E01 | Reference agent + public task/result contract | Assignment B1 joint spec; valid/invalid fixtures and stable IDs | Codex + Claude |
+| E02 | Sandbox isolation and hidden oracle | Before generated code; escape/mount/network/quota/artifact tests | Claude + Codex |
+| E03 | Learner/evaluator roles/credentials and private final retrieval | Before independent gate/sealed run; denied access and no learner logs | Joint |
+| E04 | Digest trust channel / gate receipt schema | Evaluator-controlled pinned manifest and authenticated bounded verdict; stale/hash/mock tests | Joint |
+| E05 | Provider recovery, operator-only retry, heartbeat, bounded stage retry | Before unattended paid calls; verify D044–49 invariants, late replies/cost coverage; never invent receipt | Claude + Codex |
+| E06 | Run manifests/versioning | Before scientific run; code/dirty/lock/image/config and usage hashes | Claude |
+| E07 | Budget across private evaluator and learner | Nonoverlapping allocations or atomic opaque ledger, no task-text leakage, unresolved liability tests; preflight | Joint |
+| E08 | Real provider/API/model/embedding access | Before paid call; verified current pricing/controls/authorization, no unofficial subscription automation | User/coordinator |
+| E09 | Local DB migration/backup status | Before migration; verify live version, disposable copy upgrade and restoration | Claude/user |
+| E10 | Faithful baseline/code/license | Verify the candidate source, then pin, run documented example, adaptation diff and cost coverage; narrow claim if unavailable | Codex/coordinator |
+| E11 | UI API/role security and truthful data | Stable real events, read-only first, labeled fixtures, no sealed payload/unsafe controls | Claude frontend/backend + review |
+
+## Resolution entry template
+`Date | ID | status (open / proposed / tested / inconclusive / resolved / superseded) | evidence (commit, source, run IDs, hashes) | result + uncertainty | cost | limitations | decision/affected docs | next action`. No unresolved empirical question is considered solved merely because this document exists.
+
+## Resolution log
+`2026-12-01 | A01 (also D07, E10) | open | correction, no new evidence: the 30 Nov 2026 source rechecks could not be independently substantiated by the research coordinator; RESEARCH.md entries R01–R15 and T01–T02 reclassified as unverified candidate references | no result | CAD 0 | no new literature search performed | RESEARCH.md, SOMNIA_KNOWLEDGE.md, STATUS.md, RESEARCH_JOURNAL.md | verify each candidate reference before citing it, claiming overlap or selecting comparators`

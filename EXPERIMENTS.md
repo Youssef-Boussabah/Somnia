@@ -1,102 +1,62 @@
 # Somnia — experimental protocol
-Version 0.1 · Proposed preregistration draft, not a completed study
-Owner: independent evaluation agent (Codex), with user review.
+v0.2.1 | 30 November 2026, reconciled 1 December 2026 | Proposed preregistration design, not a frozen study or completed experiment
+Owner: independent evaluator (Codex), with research lead and coordinator review.
 
-## EXP-001: Does executable rehearsal improve later reliability?
-Unit of learning: a versioned skill set derived from a fixed experience corpus.
-Primary contrast: Somnia (B4) minus the strongest feasible conventional skill-learning comparator (B3).
-Target: one frozen model/version and one fixed coding-agent scaffold.
-Domain: controlled local Python reliability tasks. No external services.
-
-The primary outcome is task success under a deterministic oracle. A better-looking explanation is not success.
-
-## Task design
-Proposed initial mechanisms: restart/checkpoint consistency; retry/idempotency; atomic updates and controlled concurrent access. Use independent root task designs, not merely renamed copies of the same function.
-
-Each case needs a contract, allowed tools, dependencies, resource limits, visible smoke checks, hidden scoring checks, reference implementation and known-fault mutations. Deterministic scheduling and injected failures are preferred to timing-sensitive race tests.
-
-The indexer example in PROJECT.md is public development material and must not appear in the sealed final set. Transfer should change implementation structure and assumptions, not just identifiers. Environment-change cases should include situations where a learned strategy is inapplicable.
-
-## Data separation
-| Partition | Proposed initial size | Who can access it | Purpose |
-|---|---:|---|---|
-| Experience/development | 24 tasks | Learner and implementer | Build traces, debug, learn |
-| Promotion validation | 16 tasks plus fixed retention/exclusion checks | Gate runner; learner sees bounded decisions | Stage candidates |
-| Pilot assessment | 20 tasks | Evaluator; results may inform development | Estimate variance, cost and design problems |
-| Sealed final assessment | Target 60 tasks; 100+ only if affordable and justified | Evaluator only until method freeze and scoring | Final primary comparison |
-
-Counts are planning parameters, not assets that already exist. Freeze actual counts, root-family grouping, repetitions, exclusion rules and model identifiers before paid execution. Final sample size is set from pilot cost and power analysis before looking at final results. If a useful study does not fit the cap, publish a limited pilot.
-
-Split by root task/template and causal scenario lineage before generating variants. Keep all descendants in one partition. Record hashes and lineage IDs; check near duplicates manually and programmatically. A different random seed does not guarantee an independent task. Synthetic tasks can be contaminated through shared generators or explicit examples.
-
-Maintain a manifest of sealed items without exposing content to learner processes. Keep hidden oracles inaccessible to the target agent while it solves the task. Worktrees are organizational tools, not access control.
-
-## Conditions
-| ID | Condition | Purpose |
+## Study sequence and claims
+| ID | Objective | Primary interpretation |
 |---|---|---|
-| B0 | Stateless agent | Establish raw task difficulty |
-| B1 | Episodic retrieval, no offline skill optimization | Separate retrieval from learning |
-| B2 | Reflection-derived skill text | Test whether simple reflection is enough |
-| B3 | Strong skill optimizer with rehearsal/validation | Primary competitive baseline |
-| B4 | Somnia: selected executable rehearsal plus scoped skills | Proposed method |
+| EXP-000 | End-to-end real learning feasibility | Can one real reference agent produce experience, acquire valid evidence, propose knowledge, receive independent verdict and retrieve a valid frozen set? Valid rejection/no promotion is acceptable. No causal performance claim. |
+| EXP-001 | Mechanism: acquisition and adaptive selection | Does an evidence-conditioned selector improve subsequent task success versus a strong fixed selection policy? |
+| EXP-002 | System: full method vs strong conventional skill optimizer | Does the complete Somnia method help beyond a faithful established comparator? |
 
-B3 should use pinned SkillOpt/SkillOpt-Sleep where adaptation is feasible. First reproduce the original documented behavior, then document adapter changes. A local reimplementation must be labeled “SkillOpt-inspired,” never a reproduced upstream baseline.
+Historical EXP-001 (B4 vs B3) at `27f372c` is renamed EXP-002 for this proposed protocol. No study data exist and no completed experiment is renumbered. IDs/conditions freeze per study version. Broader hypothesis is useful experience → transferable capability, not a claim that selection alone is new. EXP-001/002 may be exploratory pilots rather than adequately powered confirmatory studies if the approved allocation and pilot precision do not support a confirmatory study. Propose justified additional funding when it would materially improve evidence (D061).
 
-Do not limit B3 to textual replay merely to give B4 exclusive access to executable tools. Match interfaces and report where upstream behavior differs. B3's rehearsal, optimizer, memory budget and validation options must be chosen on development/pilot data, not final scores.
+## Tasks and oracle validity
+Controlled local Python systems with observable behavior: restart/checkpoint, retry/idempotency, atomic effects/concurrency with deterministic schedules. Task contract and allowed operations public; actual environment behavior may require legitimate inspection/probe. No arbitrary hidden requirements. Each manifest: study/task/root-lineage/mechanism IDs, objective, contract, public initial state/artifact, tools/dependencies, quotas, allowed feedback, reference fixture and known faults, intervention/seed/reset, private oracle assertions/version/hash, validity evidence. Independent roots vary real implementation and causal assumptions, not names or seeds. Check correct reference passes, several legitimate alternatives when feasible pass, known mutation fails, intervention reachable, deterministic repeat/reset. Hidden checks must test contract rather than intended patch. Invalid scenario/infra recorded, never scored as discovery. Trusted fixtures only before sandbox.
 
-For feasibility, first run B0 and B3/B4 on the pilot; add B1/B2 and ablations within the remaining allowance. The final primary test requires B3 and B4. If B3 cannot be reproduced/adapted faithfully, narrow the claim and name the actual comparator.
+Public development examples: notebook indexer interruption and two services whose request ID either deduplicates or logs only. Preserve their lineage outside sealed assessment. Include structurally different tasks, irrelevant uncertainty, cases where docs or safe universal strategy suffice, inapplicable/ambiguous cases and changed behavior. A fact learned on A is not evidence of a portable diagnostic method on B; rerandomize hidden semantics and require appropriate new diagnosis. Record diagnosis and final decision separately. Do not use hidden oracle as model feedback during solving.
 
-## Fairness and compute
-Use the same target model, online prompt scaffold, task tools, output limits, step limits, per-task compute ceilings, retrieval interface and permitted skill-context size across comparable conditions. Keep optimizer-model access consistent for B3/B4.
+## Partitions and access
+| Partition | Use | Learner access |
+|---|---|---|
+| Experience/development | design, ordinary work, replay, acquisition, debugging | authorized full public traces and permitted feedback |
+| Promotion validation | gate on frozen candidates + retention/exclusions | bounded verdict/reason; evaluator owns detailed scores |
+| Pilot | feasibility, variance, costs, protocol calibration | evaluator-controlled aggregate report; disclosed reuse becomes development |
+| Sealed final | prespecified frozen assessment | none during assessment; evaluator alone holds task texts/oracles/logs |
 
-Match allowed offline CAD envelopes. Report actual consumption, input/output tokens, calls, attempts, wall time and rejected work. Equal spending limits do not imply equal consumed computation, and tokens across different models are not equivalent compute.
+Split by root design/template and causal lineage before generation; all descendants stay together. Audit near duplicates, task-generator leakage, shared task assets and inadvertent examples. Hash manifests and freeze root counts. Old planning counts 24 development/16 promotion/20 pilot/60 final (100+ aspirational) are historical estimates, not existing assets or target requirements. Decide counts/repeats/learning runs after pilot, before final access; shrink breadth rather than weaken controls. If final power inadequate, label exploratory; do not silently change estimand. No final tasks authored until evaluator separation ready; learner sees only development examples. D039 sealed retrieval and private model requests/logs mandatory (ARCHITECTURE.md).
 
-Include preparation, scenario generation, validity checks, optimization and gate calls in learning cost. Count online inference and embedding cost separately and in the total. Data-generation/reproduction cost still counts against our real project ceiling.
+## EXP-000 acceptance
+1. Assignment B1 trusted development scorer (Codex work item in HANDOFFS.md, not EXP-002 condition B1; no model, CAD 0): reference passes, fault fails, incomplete/invalid pair visible, task/root/repeat identifiers preserved. This alone is engineering, not EXP-000 completion.
+2. Reference harness/sandbox and evaluator isolation verified; provider preflight and authorization if paid. One genuine agent task trace, one valid intervention, observable evidence. Candidate derived from allowed sources (may conclude no candidate); independent gate if candidate exists. Gate and retrieval demonstrate real path with real provenance; if all rejected, verify fresh retrieval of unchanged set and report why. No scripted observations, invented model usage or synthetic gate results. A successful end-to-end run is feasibility, not learning gain.
 
-A test-time-compute control (spending saved offline budget on extra online attempts) is valuable if affordable, but exploratory unless preregistered. Report amortized cost at several prespecified deployment task counts; do not assume unlimited future reuse.
+## EXP-001 conditions
+| ID | Learning treatment | Role |
+|---|---|---|
+| M0 | No persistent learning | baseline capability/difficulty |
+| M1 | Consolidation and ordinary replay of development episodes | conventional experience-based learning |
+| M2 | Additional executable investigation selected by predeclared strong fixed risk/diagnostic policy | active evidence acquisition control |
+| M3 | Same feasible investigation pool and execution interface, evidence-conditioned adaptive selection (SLEEP_ENGINE.md) | proposed mechanism |
 
-## Freeze procedure
-Before final assessment, record:
-- Data and oracle hashes, counts, clusters and exclusions.
-- Target and optimizer IDs/settings, full prompts, budgets and seeds.
-- Skill-set hashes for every condition; retrieval configuration.
-- Primary metric/contrast, confidence-interval method and stopping policy.
-- Infrastructure retry policy; treatment of timeouts/missing observations.
-- Versioned code, dependency lock and sandbox image digests.
+M1/M2/M3 share initial corpus, optimizer access, consolidation representation, validation and retrieval policy, maximum offline resources and online harness. M2/M3 receive identical menu/eligibility, tool access, permitted observations, common stop/resource limits; only ordering/selection adaptation differs (and resulting evidence/knowledge). Fixed policy chosen and tuned on dev only; not deliberately weak. Give both same candidate generation (initially common trusted menu, frozen before condition assignment) and equivalent options for evidence integration. Log whether shared eligibility/stop rules create different actual counts. If M3 adds other mechanisms, report as bundled effect, not isolated selection. M0 no persistent memory but same allowable online limits. M1 uses real replay with comparable allowed resources; M2 vs M1 compares acquisition policy plus evidence access, not isolated selector. Primary contrast M3−M2; secondary M2−M1, M1−M0 exploratory unless separately powered. Run a small pilot before allocating the whole study; if the approved allocation is insufficient, propose justified additional funding first; otherwise prioritize M2/M3 plus basic capability check and declare deviations before exposure.
 
-The final evaluator reads these frozen artifacts. No learning between final tasks; each task begins from a fresh context and the same frozen condition skill set. Randomize/interleave condition order to reduce provider/time effects.
+## EXP-002 conditions (original B identifiers preserved)
+Condition labels B0–B4 are experimental arms, unrelated to work Assignments B1–B3 in HANDOFFS.md. B0 stateless; B1 episodic retrieval; B2 reflection-derived skills; B3 strongest feasible faithfully configured conventional optimizer with rehearsal and validation; B4 full Somnia. Primary B4−B3. SkillOpt-Sleep is the priority operational comparator; HExA (active experimentation) and FGSE (gating) are further audit targets. All three are candidate references whose sources must first be verified (RESEARCH.md). Pin source/licensing/dependencies and run documented example before calling reproduced; document adaptation, limitations and resource coverage. Never restrict B3 to text-only if actual backend supports execution. If faithful adaptation infeasible, name implemented baseline accurately (e.g. SkillOpt-inspired), narrow claim. HExA/FGSE reproductions not prerequisites for first feasible cycle. All comparator selection/configuration before sealed results.
 
-After aggregate final results are revealed, tuning ends for this evaluation round. Any subsequent changed method needs a new untouched final set; old results become development evidence. Never select a checkpoint by its final-test score.
+## Fairness, mechanistic diagnostics and longitudinal separation
+Same frozen target model/version, prompt scaffold, task tools, max steps/context/online resource ceiling, memory allowance, permitted evidence/initial corpus, optimizer access and offline ceiling for comparable learning arms. Same policy for infrastructure retries; report actual consumption (input/output/reasoning/cached tokens as reported, calls, attempts, latency, rejected work, CAD), including all generation, invalids, validation, embeddings and retries. Equal allowed ceiling ≠ equal actual compute. Optional cost-matched extra online reasoning and human/static diagnostic checklist; no artificially denied safe generic strategies. Amortize offline cost over prespecified deployment counts; do not assume infinite reuse. Compare immediate/on-demand vs sleep in separate design with matched total resources and online latency.
 
-## Scoring and analysis
-Task success = all required correctness assertions pass within common quotas, without forbidden actions. Record individual assertions but use one task-level outcome for the primary metric.
+Diagnostics (development/reserved pilot only): withhold new observations while giving same consolidation budget; correct opposite-world observations vs matched controls test evidence sensitivity; compare raw trajectory, distilled skill and combined memory at common context; direct inject correct procedure to distinguish utilization vs retrieval; negative/boundary tasks; candidate ablations. Distinguish acquiring new environment information, eliciting existing pretrained knowledge, better prompts, additional compute and transferable strategies. Do not treat model self-report as causal evidence. Predefine diagnostics; report all. Longitudinal prequential (predict then learn) streams are distinct studies: no final learning between frozen tasks, never reuse final as new independent evidence.
 
-Primary score: macro-average success across the prespecified mechanism strata. Primary effect: paired difference between B4 and B3 in percentage points. Report sample size, independent root-design count, repeats, gains (B3 fails/B4 passes) and losses (B3 passes/B4 fails).
+## Units, sample size and analysis
+Task success: all contract assertions pass within common quotas and no forbidden action. Agent-caused timeouts, quota failures or malformed solution = failure; classify infra separately. Primary estimand for pilot frozen sets: macro-average across prespecified mechanism strata of paired task success difference in percentage points, conditional on learned sets and task distribution. Independent learning-run variability matters: one set across 200 tasks estimates that set, not algorithm reliability. For method-level claim, independent initialized learning runs with matched experience and condition assignment, preferably crossed with task roots/repeats; predeclare weighting of runs, roots/strata and repeats. Record run/set ID, root ID, task/repeat/condition, order, validity/outcome, assertions, usage, manifest hashes, failure class. Task repetitions and generated siblings not independent roots.
 
-Report a 95% interval for the paired difference using a prespecified stratified cluster bootstrap resampling independent root designs and retaining their descendants/repeats together. For genuinely independent single-trial binary pairs, an exact McNemar test is a useful supplementary check. Do not treat repeated attempts or generated siblings as independent samples.
+Choose independent run/root counts and repeats after development/pilot variability and cost/power assessment, before final exposure. For fixed-set primary estimate, paired stratified cluster bootstrap of root designs retaining descendants/repeats; exact McNemar supplement only for genuinely independent binary pairs. For method-level studies with independent runs and shared task roots, predefine crossed resampling or hierarchical analysis that accounts for both dependencies; if too few independent runs/clusters, report conditional descriptive results and uncertainty limitations. Do not claim a narrow CI from repeated descendants. Single primary contrast per study; secondary/exploratory contrasts identified, no selective reporting or best checkpoint by final score. No significance guarantee; a nonsignificant difference does not establish equivalence. Predefine meaningful effect and equivalence margin only if justified and powered.
 
-Use pilot observations to assess whether the desired effect can be resolved. A 5–10 percentage-point aspiration is not evidence that 60 or 100 tasks provide adequate power. Small or unbalanced clusters can make intervals unreliable; explicitly report this and avoid a confirmatory claim.
+Report paired both-pass/both-fail/gains/losses, difference and 95% interval where defensible, independent roots/learning runs/repeats, macro stratum outcomes, missing and invalid counts/reasons, cost and deviations. Regression rate = losses / baseline successes (undefined if zero denominator); distinguish gross improvement from harm. Secondary diagnostics: valid useful discoveries per CAD, diagnostic accuracy, retrieval coverage on labeled queries, applicability, observed utilization, retention, latency, cost/solved (undefined if none), amortization. Avoid replacing the primary outcome after seeing results.
 
-The primary claim is limited to one contrast. H2/H3 and per-stratum/subgroup analyses are exploratory unless separately preregistered and powered. Do not search many variants and report the best unadjusted p-value.
+## Gate protocol and disclosure
+Freeze candidate hash, exact active baseline, independent suite, scorer and target config. Paired with/without candidate, retention and incompatible-scope checks. Original tentative pilot rule: >=1 paired gain, zero observed losses on prespecified retention, no scope/forbidden violation, configured repeats agree; inconclusive otherwise; a small engineering gate, not population safety guarantee. Final numerical gate calibration open. Limit queries/candidate attempts and log all rejections; rotate reserved validation only by prespecified policy, not to chase pass. Evaluator privately retains paired task scores; learner receives authenticated bounded decision/reason (e.g. scope violation) and authorized aggregates only. Version GateVerdict if needed; never falsify missing scores to fit schema. Candidate validated against exact baseline; stale if changed (D032). No mock gate counted independent.
 
-## Secondary metrics
-- Regression rate: tasks B3 solves and B4 fails, divided by tasks B3 solves. Undefined if denominator is zero; show numerator/denominator.
-- Gross gains and losses, not just net gain.
-- Valid failure discoveries per CAD, with invalid scenario cost included.
-- Cost per solved task and amortized learning cost.
-- Skill retrieval coverage, applicability errors, context overhead.
-- Retention across successive learning cycles on reserved development/validation panels.
-- Memory factual precision/recall only on separately labeled queries.
-
-## Gate versus final evaluation
-Promotion validation can reject a bad candidate. It cannot prove no regression on the task population. Its queries and repeated use are logged and limited. A candidate may pass the gate and fail the final study.
-
-## Error policy
-Agent-caused timeout, malformed solution and exceeded tool quota count as task failures. Infrastructure failures use a frozen retry policy: at most one technical retry with the same configuration, budget permitting. If one paired side is invalid due to infrastructure, mark the pair incomplete and report it; do not treat that as a win or silently discard it.
-
-Include a missing-data sensitivity summary counting incomplete outcomes pessimistically/optimistically. Provider alias/model changes invalidate comparability and require a new study ID. Never retry selectively because an otherwise valid answer was wrong.
-
-## Publication criteria
-A positive primary result needs a positive effect with uncertainty supporting the claimed direction, a faithful comparator, intact isolation, complete accounting and reproducible artifacts. A prototype release may instead report an inconclusive or negative result.
-
-No automatic “publishable” designation follows from passing an engineering test suite. Report every planned condition, deviations, failed candidates and stopped runs. Final evaluation data exposure must be disclosed.
+## Freeze, errors, release
+Before final: evaluator commits trusted digest of frozen export(s), study ID, task/oracle/suite hashes, cluster counts/repeats, model/config/prompts/tools, retrieval and knowledge hashes, image/commit/dirty/lock, condition order/random seed, metrics/analysis/CI/stopping, retry and missing rules, budget envelope. Same fresh context per task and frozen condition; interleave randomized order. Final oracle/queries/responses remain private; no learner mutations. Agent errors valid failures. Infra technical retry at most one with same configuration if predeclared/budget safe (no retry for wrong answer; outstanding provider request policy overrides); otherwise incomplete pair retained. Report pessimistic/optimistic missing sensitivity; do not silently exclude invalid/missing. Model alias/version drift invalidates comparability; new study ID. Final aggregate exposure ends tuning for that round; any change requires new untouched set. Report all planned runs, deviations, losses and negative findings; no release without user authorization. No completed study exists.

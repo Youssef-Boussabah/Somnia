@@ -1,52 +1,30 @@
-# Somnia — canonical context
-Version 0.1 · Updated 18 November 2026
-Read this with STATUS.md. This is a compact handoff, not a claim of implemented capabilities.
+# Somnia — canonical project context
+Documentation v0.2.1 | 30 November 2026, reconciled 1 December 2026 | Research design revision; not a new software release
 
-## Identity and goal
-The user (preferred address: Boss) is the research lead. Somnia is a serious independent AI research/engineering project with a long-term ambition and an initial 14-day implementation sprint.
+## Mission
+Investigate how AI agents can autonomously become more capable through experience, consolidation, practice and active acquisition of evidence. The long-term ambition includes durable continual adaptation and learning how to learn. Sleep is an engineering metaphor for useful offline computation, not a claim about biological sleep, consciousness, or guaranteed improvement. The first study is an instrument for this broader mission, not a restriction of it to software reliability.
 
-Goal: enable a frozen-model agent to use downtime to consolidate experience, discover weaknesses, execute counterfactual experiments, and retain transferable, independently validated skills. Improvement must be measured on untouched tasks. “Sleep” is a functional metaphor, not biological equivalence or consciousness.
+## Authority and status
+The user is research lead and final decision-maker. The user authorized the documentation revision after 14 design discussions and the final prior-art/dashboard discussion. Preserve accepted constraints; proposed algorithms, comparisons and research claims remain proposals until tested or explicitly adopted. Use DECISIONS.md for history/authority; STATUS.md for actual progress; EXPERIMENTS.md for study design; specialist documents for implementation; RESEARCH_QUESTIONS.md for unknowns. Latest explicit user direction overrides earlier records. A literature review is not a reproduction; implementation is not scientific evidence.
 
-## Confirmed decisions
-- Name: Somnia. Earlier REVEIL/Reveil and other names are superseded.
-- PostgreSQL + pgvector from day one; no SQLite-first migration.
-- Custom memory/learning architecture above the database.
-- Claude Code: lead engineer for engine, memory and backend.
-- Codex: independent benchmarks, evaluation, testing and engineering/security review.
-- Claude models: dedicated frontend; no specifically mandated model.
-- No Higgsfield for now.
-- User has ChatGPT Plus and Claude Pro for development.
-- Additional experimental model budget: maximum CAD 50, conservatively retaining the currency in the prior agreed plan; no automatic top-up.
-- Local infrastructure; frozen base models, no weight training in v0.1. Repository: the user created a public GitHub repository on 18 Nov 2026 (D021), superseding the private-first direction; sealed assessment material stays outside it.
-- Python, FastAPI, Docker, Inspect AI/pytest, NumPy/SciPy; intended frontend Next.js/TypeScript/Three.js/R3F.
-- Voyage AI is the initial embedding direction, conditional on verified access/cost; exact versions/models remain open.
-- SDK/MCP are later integration interfaces, not already working integrations.
+## Accepted direction
+- Somnia; long-term independent research, initial fourteen working-day sprint with evidence gates instead of a deadline guarantee.
+- PostgreSQL + pgvector from day one; custom memory and learning layer, no SQLite detour or unnecessary second primary store/framework.
+- Claude Code core/backend; Codex independent evaluation and engineering/security review; Claude models frontend; ChatGPT coordinates research/architecture. Roles do not launch agents automatically.
+- Local-first; repository public under D021 (supersedes private-first D009). User alone stages, commits and pushes (D041). Sealed tasks/oracles, secrets and sensitive traces never enter public repo, learner access or review ZIPs.
+- Frozen base model for initial experiments; external knowledge can change through governed operations. Later weight adaptation separate. Python, FastAPI boundary, restricted Docker execution, Inspect AI/pytest, NumPy/SciPy as needed; Next.js/TypeScript/Three.js/R3F dashboard after stable contracts. No Higgsfield. SDK/MCP after controlled reference agent works.
+- No fixed project-wide spending ceiling. The research lead approves finite spending envelopes by phase/study, informed by measured cost, scientific value and adequate testing; increases require explicit authorization. No paid calls without preflight and authorization; no automatic top-up. Preserve all accounting, reservation and recovery safeguards. Verify provider/model access, rates, usage and billing controls; do not assume subscription credits. D061 supersedes D003/D018 monetary amounts.
 
-## Proposed first research scope
-A controlled Python coding agent on local reliability/state-management tasks. One complete bounded learning cycle before broad platform work. Example: learn a scoped checkpoint/retry strategy from a reproducible interruption failure and assess transfer to different implementations.
+## Proposed research method
+Capture permitted experiences (successes, failures, near misses and contradictions). A fixed initial sleep trigger snapshots evidence. Conditional controller chooses consolidate, replay, investigate, explore, revalidate, or defer; it may stop without a new skill. Estimate decision relevance, opportunity for useful improvement, evidence availability, transfer and cost with transparent heuristic, not invented probabilities. Preserve narrow discoveries, derive scoped facts/procedures, validate transfer and boundaries independently, activate only against the exact validated baseline. Retrieve only useful applicable knowledge; unknown applicability calls for diagnosis, not blind execution. Retain provenance and retire/revalidate reversibly.
 
-Primary hypothesis: selected executable rehearsals improve sealed-task success against a strong conventional skill optimizer at equal allowed offline budget and identical online limits.
+Three proposed studies: EXP-000 real end-to-end feasibility (no performance claim); EXP-001 mechanism (M3 adaptive evidence acquisition vs M2 strong fixed policy, M1 replay, M0 no persistent learning); EXP-002 full system B4 vs strongest faithful B3, raw retrieval/reflection/stateless supporting controls. Distinguish effects of acquisition, consolidation, retrieval and utilization. Initial tasks: small executable Python systems, documented contracts, objective oracles, independent root lineages, changed assumptions and cases where no experiment is useful. Exact model, costs, task counts, thresholds and effect remain unresolved. The old EXP-001 broader proposal is retained historically and renamed EXP-002 in this design; no completed data affected.
 
-Secondary questions: scope/gates reduce harmful transfer; experiment selection improves valid discoveries per CAD. The contribution and its effectiveness are unproven.
+## Evaluation discipline
+Development/experience, promotion validation, pilot, sealed final are distinct. Split by root lineage before generation; no learner access to sealed material, hidden oracles, final prompts/responses, retrieval logs or per-item outcomes. Gate returns bounded feedback, not hidden scores/tasks. Evaluator owns scoring and verified frozen artifact receipt; no feedback from final during assessment. Match conditions' model/harness/tools/allowed context, candidate menu where appropriate, offline/online allowances; record actual consumption. Freeze model, prompts, retrieval, skills, conditions, dataset/oracle hashes, error rules, analysis and stopping before final. Report paired gains/losses, clusters, independent learning runs, uncertainty, invalid/missing results, costs and negative findings. A single learned set estimates that set's performance, not reliability of the learning algorithm. New tuned method needs new untouched assessment.
 
-## Scientific rules
-Keep experience/development, promotion validation, pilot assessment and sealed final assessment distinct. Split by root task lineage; generated siblings are not independent evidence. The learner cannot inspect final tasks/oracles. Worktrees alone do not provide access isolation.
+## Current checkpoint
+Public foundation at `27f372c92b69a33551f9bbc68bcae762785a384f`, reported verified via GitHub by the coordinator on 30 Nov 2026; the local remote-tracking ref agreed on 1 Dec 2026. Documentation v0.2.1 was applied locally and reconciled on 1 Dec 2026, pending the user's commit. D044–D049 repairs reviewed and pushed per the 20 Nov handoff/terminal record; old STATUS.md statements about pending push are stale. Claude reported 101 tests passed, 0 failed/skipped, real PostgreSQL; Codex independently inspected and exercised focused test-double paths, not full PostgreSQL suite. Last documented additional spend CAD 0. Live local DB/account state not rechecked. Foundation records experiences, runs a mock sleep cycle, stores versioned skills and guarded activation/rollback, reserves budget, recovers request/lease failures and exports frozen sets. Model outputs, embeddings, execution and gate outcomes are mock-only. No actual benchmark results or measured learning gains. Real provider, sandbox, runner, evaluator and API/dashboard missing. See STATUS.md and preserved historical records at base commit.
 
-Freeze target model, harness, retrieval, skill sets and protocol before final evaluation. Do not learn between final tasks or tune after seeing final results without a new untouched assessment.
-
-Compare to a strong, faithfully configured comparator. Pin/audit/reproduce SkillOpt before claiming an upstream reproduction. All scenario generation, rejected candidates, gate calls and retries count toward costs.
-
-Report paired gains/losses, task/root-cluster counts, uncertainty, missing data, limitations and negative results. The earlier +5–10 pp, 90% recall, 5% regression and 100+ tasks are aspirations, not guarantees or measured outcomes.
-
-## Research caution
-Offline consolidation, replay and validation already exist in prior art. RESEARCH.md contains verified primary links. Do not claim a first invention, a competitor's missing execution feature, or a research result without direct evidence. The earlier “ACE” adversarial-test reference was ambiguous and requires exact-source resolution.
-
-## Current state
-Updated 18 November 2026. Foundation (Assignment A) is implemented on the local branch `foundation`, mock-only: a durable sleep cycle on PostgreSQL + pgvector, with budget reservations, leases/resume, immutable candidate/gate records, idempotent activation, retrieval and a CLI report. All model, gate and execution behaviour is mocked, and fixtures are synthetic. There are no research results. The branch is not yet pushed to the public remote; that waits for review. On 19 November 2026, six review findings against `4841892` were repaired in the working tree (D032–D039) for the user to commit: activation after rollback, cross-session citations, validated-baseline promotion, verifiable v2 exports, the accurate archived report, and consistent gate verdicts. Experimental spending is CAD 0. Prior account spending/credits are still unknown. See STATUS.md.
-
-## Operating style
-Be concise, candid and technically sharp. Challenge weak assumptions. No flattery, generic supplier/retail examples, invented metrics or unnecessary architecture. Explain consequential decisions clearly enough for the user to defend them.
-
-Use STATUS.md for current progress, DECISIONS.md for decisions, EXPERIMENTS.md for research rules and specialist files for implementation. Latest explicit user directions take priority. Update records after meaningful work; do not rely on conversational memory alone.
-
-Next action: independent review of the foundation branch (Assignment D), then the independently controlled evaluation harness (Assignment B) and a verified paid-model preflight.
+## Next action
+After the user reviews and commits the integrated documentation, run scoped CAD 0 Assignment B1 (Codex; not started): public trusted fixture and scorer, root IDs and incomplete paired results, agree solver/scorer interface with Claude Code. No generated-code execution until sandbox verified, no sealed task generation or paid calls now. Then implement reference runner, private evaluator boundaries, real provider preflight and one complete real learning cycle. Dashboard is a research console, secondary to the scientific path. Retain open questions in RESEARCH_QUESTIONS.md rather than invent answers.

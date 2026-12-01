@@ -1,27 +1,8 @@
 # CLAUDE.md
+Follow AGENTS.md. Before work read PROJECT_CONTEXT.md, STATUS.md, DECISIONS.md, HANDOFFS.md and relevant ARCHITECTURE/MEMORY/SLEEP_ENGINE/BUDGET/EXPERIMENTS/DASHBOARD/RESEARCH_QUESTIONS documents. The current work is controlled research, not production deployment.
 
-Follow **AGENTS.md** — it is the authority for roles, constraints and research discipline.
-Before working, read the current project records rather than relying on chat history:
-PROJECT_CONTEXT.md, STATUS.md, DECISIONS.md, HANDOFFS.md, and the specialist file for your task
-(ARCHITECTURE.md, MEMORY.md, SLEEP_ENGINE.md, BUDGET.md, EXPERIMENTS.md, DASHBOARD.md).
+Code environment: `uv sync` (Python pinned in `.python-version`, locked `uv.lock`); `docker compose up -d --wait` (PostgreSQL 17 + pgvector pinned, localhost:5433); copy `.env.example` to `.env` with local-only password, never commit secrets. Verify live migration and backup before `uv run somnia db migrate`. `uv run pytest` runs real PostgreSQL tests. Contract changes: update `src/somnia/contracts.py`, version per-model, `uv run somnia contracts export`, test schemas and record decision. Existing contracts/README.md describes actual interfaces; proposed new contracts are not implemented.
 
-Working with the code (details in STATUS.md):
-- Environment: `uv sync` (Python pinned in `.python-version`, deps locked in `uv.lock`).
-- Database: `docker compose up -d --wait` (PostgreSQL 17 + pgvector, pinned by digest, localhost:5433);
-  copy `.env.example` to `.env` with a local-only password. Never commit `.env`.
-- Checks: `uv run pytest` (runs against a fresh real PostgreSQL database; no skips).
-- Contracts: after changing `src/somnia/contracts.py`, run `uv run somnia contracts export` and record
-  the contract change in DECISIONS.md.
+Claude Code owns backend/core; frontend separately scoped to Claude models. Do not inspect sealed material or evaluator credentials/logs. Work with Codex on public reference/scorer contracts. No generated code before verified sandbox, paid call before BUDGET preflight + user authorization, or write learned skills into real user agent configuration. Preserve D032/D039/D044–49, mock labels and independent evaluator boundary.
 
-Git: do not stage, commit or push; the user alone does. Leave changes unstaged and suggest a commit message
-without co-author attribution (AGENTS.md).
-
-Handoff (standing rule, D043): every assignment ends with BOTH a written report and a review ZIP, placed
-side by side outside the repository. The ZIP packages the reviewable working tree, including new and
-uncommitted files, and excludes .git, .env, credentials, caches, database files, runtime artifacts, sealed
-material and other ZIPs. Before handing over, check that the ZIP contains the edited source and the new tests.
-
-Hard boundaries: no paid calls without the BUDGET.md preflight; never create or read sealed evaluation
-material in this checkout; never write learned skills into the user's real agent configuration;
-mock outputs and synthetic fixtures must stay labelled as such. Update STATUS.md and
-RESEARCH_JOURNAL.md with actual outcomes after meaningful work.
+Every assignment ends with BOTH report and review ZIP side by side outside repo at `C:\Users\Youss\Documents\Projects\Somnia Review` (D043). Include reviewable working tree/new tests, exclude `.git`, `.env`, credentials, caches, DBs, runtime artifacts, sealed material and other ZIPs. Verify archive contents. User stages, commits, pushes (D041); leave changes unstaged, suggest message without AI co-author attribution. Update STATUS, DECISIONS, RESEARCH_JOURNAL, RESEARCH_QUESTIONS when appropriate; report actual commands, outcomes, costs and limitations.

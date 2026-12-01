@@ -1,62 +1,35 @@
-# Somnia — memory architecture
-Version 0.1 · Proposed v0.1 design
+# Somnia — memory and learned knowledge
+v0.2.1 | 30 November 2026 | Proposed learning semantics
 
-## What memory means
-Memory is persisted information made available to a future model invocation through retrieval or context injection. The base model's weights do not change. The cognitive labels below describe function; they are not claims of biological equivalence.
+Memory is persisted information available to future model invocations. No model weight change in the initial study. Use shared typed records in PostgreSQL + pgvector; six functional categories are not six databases.
 
-| Memory class | Content | v0.1 treatment |
-|---|---|---|
-| Working | Current task, constraints, selected context | Bounded session state; disposable derived view |
-| Episodic | Actions, observations, failures, outcomes | Immutable events plus replayable references |
-| Semantic | Source-supported facts and environment properties | Versioned facts; uncertain claims remain labeled |
-| Procedural | Strategies with conditions and evidence | Primary learning artifact; independent gate required |
-| Evaluative | Test outcomes, contradictions, uncertainty | Immutable evidence, separate from skill prose |
-| Prospective | Open hypotheses and deferred experiments | Ranked queue; no assumption a hypothesis is true |
+| Category | Contents |
+|---|---|
+| Working | Bounded current task state/context; disposable derived view |
+| Episodic | Immutable permitted observations, actions and outcomes with replay refs |
+| Semantic | Scoped versioned facts/environment properties |
+| Procedural | Actionable strategies, diagnostic methods, applicability and exclusions |
+| Evaluative | Immutable tests, counterexamples, contradictions, validity, observed outcomes |
+| Prospective | Open hypotheses, opportunities, unknown capabilities and deferred actions |
 
-Implement these as a small set of shared records with typed semantics, not six separate storage systems. v0.1 prioritizes episodic evidence, procedural skills and evaluative provenance.
+v0.1 foundation supports episodic/procedural/evaluative path with mock retrieval; additional semantics/exports are proposals, not implemented. Start with a small set of procedures; version contracts if semantic facts participate in frozen export. Do not smuggle unvalidated fact text into a validated skill.
 
-## Memory record
-Required: project/scope; type; immutable version ID; body; source event/artifact IDs; origin (observed, user-provided, inferred, synthetic); validity status; applicable environment; recorded time; superseded version; sensitivity; supporting and contradicting evidence IDs.
+## Representation and provenance
+Every material record: stable ID/project/scope, immutable version/body hash, type/origin (observed, user-supplied, inferred, synthetic), date/environment/config, source event/artifact IDs, support/contradiction refs, validity, sensitivity, supersedes. Skill additionally: title, actionable procedure, applicability predicate, exclusions, prerequisites, expected effect, recovery/diagnostic steps if needed, evidence and known limits, candidate hash, validated baseline, suite/validator/model/harness, verdict, version, token length. Separate correctness (support), applicability (conditions), utility (measured behavioral effect), freshness (current validity). Confidence estimates are not calibrated probabilities; unknown is explicit. Untrusted memory never overrides permissions or system/user constraints.
 
-A confidence label is an estimate with provenance, not a calibrated probability unless calibration has been measured. Synthetic experience must never become a historical fact about a user or a real environment.
+## Learning and progressive generalization
+Preserve source experiences under retention/privacy policy; link summaries to episodes. Repeated copies are not independent evidence. A narrow verified observation can become a scoped fact without pretending to explain causality. A broader procedure needs evidence across genuinely different implementations and counterexamples. Cluster by mechanism and scope, not semantic similarity alone; test cross-instance behavior before merging. Retain specific facts or raw examples if they are useful. Generalization and compaction are reversible hypotheses, not mandatory output. Compare raw trajectories, consolidated knowledge, combined concise procedure + evidence and no memory at equal allowed context. A correct lesson may be useless or harmful under changed assumptions.
 
-## Skill record
-Required: short title; actionable procedure; applicability predicate; exclusions; prerequisites; supporting experiments; known counterexamples; candidate hash; validator/suite version; target model/harness evaluated; decision; version; token length.
+Example (public, unvalidated): two service implementations accept a request ID; only one deduplicates. Store each fact under its service/version. Candidate diagnostic procedure: determine whether effects occurred and whether retries are safe before choosing recovery. If known safe regardless of cause, no additional investigation needed. If not identifiable, preserve uncertainty and use permitted safe fallback; do not generalize one service behavior.
 
-Illustrative skill: “Commit progress only after durable output, and make retries safe.” Scope: resumable local work with a controlled persistence boundary. Exclusion: irreversible external effects without an idempotency contract. Evidence and validation fields are mandatory before promotion; this example has neither and remains illustrative.
+## Retrieval and use
+1. Enforce permission/project, active lifecycle, scope and known exclusions; separate verified from disputed/inferred. Hard reject false applicability. Unknown applicability is not true: present conditional diagnostic guidance only if authorized and distinguish uncertain claims; default do not prescribe action without checking conditions.
+2. Retrieve candidate versions by exact tags/IDs and text; optional semantic candidates, compatible embedding spec. Use deterministic ranking/fusion (RRF possible) and deduplicate. Similarity is not applicability. For EXP-000/001 use simple deterministic selection where sufficient, same retrieval policy and context allowance across comparisons; avoid introducing vector quality as confound. Keep pgvector from day one. Mock feature-hash is not semantic relevance.
+3. Pack concise useful guidance within common context ceiling. Original development default <=3 skills/1500 memory tokens; provisional, tune on development only and freeze, not a universal limit. On-demand supporting evidence as permitted; count context and inference costs across conditions. No indiscriminate transcript injection.
+4. Record query, eligible/selected/rejected IDs, reason, conditions, token count, retrieval version, use/contradiction observations; final logs evaluator-owned under D039. A model claiming it used a skill is not causal proof; diagnostic direct-injection, withdrawal and behavior tests distinguish acquisition/retrieval/utilization.
 
-## Lifecycle
-observed/inferred memory → candidate → validated/staged → active → superseded or retired.
+## Lifecycle and maintenance
+Observed/inferred → candidate → validated/staged → active → superseded/retired; rejected/inconclusive retained as research evidence. Facts require source/scope check; behavioral changes require independent gate vs exact baseline. Never overwrite active knowledge during summarization. Stage/activate separately; rollback preserves history. Experimental automatic activation only under frozen protocol; real agent adoption explicitly authorized. If conflict: identify scope, temporal change, reliability, independent evidence; newer is not necessarily true. Log unresolved contradiction and schedule revalidation. Single LLM objection is not deletion; predefined risk policy can suspend unsafe guidance pending review. Reassess affected dependencies, applicability, interactions, retention. Merge duplicates only when preservation demonstrated; retire from retrieval not evidence history by default. Rare high-impact knowledge may be valuable; frequency/age is not utility. Privacy deletion removes authorized raw/derived/cached text and linked derivatives, keeps only non-sensitive tombstone when appropriate. Immutable evidence does not override deletion obligations.
 
-Rejected and inconclusive are separate terminal candidate outcomes. “Staged” means the gate passed; “active” means selected for use. Controlled research can automatically select staged candidates under a frozen protocol. Exporting into a person's live Claude/Codex instructions requires explicit adoption.
-
-Retirement removes a version from default retrieval, not from the evidence history. A rollback switches the active skill-set pointer to a known prior set. Contradictory evidence remains linked.
-
-## Consolidation
-1. Preserve source events unchanged.
-2. Cluster related episodes using explicit keys and, when configured, semantic retrieval.
-3. Produce a summary with citations to individual episodes.
-4. Distinguish repeated observations from independent evidence; duplicate traces do not strengthen a claim.
-5. Resolve contradictions by source authority, scope and temporal validity. A newer timestamp alone does not establish truth.
-6. Propose knowledge changes; do not overwrite active skills as part of summarization.
-
-For disagreement that cannot be resolved from evidence, mark both claims disputed and queue an experiment. Do not invent a compromise.
-
-## Retrieval
-Apply permission/project filters, lifecycle validity and applicability before ranking. Query exact keys and full-text candidates; optionally add vector candidates from the same embedding specification. Fuse rankings with a deterministic method (reciprocal-rank fusion is a proposed default), deduplicate versions, and pack into a token budget.
-
-Use exact vector search initially. Add approximate indexes only if measured latency requires them and record recall changes. Record the full eligible/selected version IDs, retrieval configuration and rejection reasons for evaluation.
-
-Proposed initial cap: at most three procedural skills and 1,500 total memory tokens per target invocation, enforced within the common overall context limit. Tune on development data only. All learning conditions get the same allowable memory budget; a no-memory control leaves that allowance unused.
-
-Never compare “Somnia with retrieval and extra context” to a baseline arbitrarily denied the same interface. Freeze retrieval configuration for the primary comparison.
-
-## Embeddings
-Store provider, model/revision, dimensions, normalization, source-content hash and generated time. Choose one specification after checking access and budget. Never compare vectors from incompatible models. Re-embedding produces a new versioned index with a deliberate activation step; it does not silently mutate an experiment.
-
-## Protection and quality
-Treat transcripts and generated memories as untrusted content. They cannot override tool permissions, evaluation access, budget controls or system instructions. Secrets and identifiers should be removed before model transmission. Store only information needed for the authorized project.
-
-Track grounded factual precision, recall on labeled memory queries, contradiction resolution, retrieval relevance, prompt overhead, task performance and regressions separately. The earlier 90% recall aspiration is not meaningful until query sets and scoring rules are defined.
-
-For deletion requests, remove affected raw content, derivatives and caches according to a documented policy; tombstone provenance without retaining deleted private text. Artifact references are not an excuse to keep sensitive copies indefinitely.
+## Evaluation and future extensions
+Measure task behavior, paired gains/losses, retrieval coverage on labeled queries, applicability mistakes, context/latency, interaction/regressions, retention after compaction. Separate storage size from context size. Whole-set validation matters because individually good skills can conflict; D032 baseline binding prevents unvalidated combinations. Record evidence for later learned utility, compaction, scope expansion and meta-learning; no learned policy or graph engine required for first cycle. Embedding provider (Voyage provisional) verify access, model/revision, dims, normalization, hash and costs; re-embed versioned, never mix spaces. All current quality claims require experiment.

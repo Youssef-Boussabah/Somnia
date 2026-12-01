@@ -1,76 +1,52 @@
-# Somnia — offline learning engine
-Version 0.1 · Proposed algorithm; no implementation or results yet
+# Somnia — offline learning controller
+v0.2.1 | 30 November 2026, reconciled 1 December 2026 | Proposed policy; existing seven-stage implementation mock-only
 
-## Inputs and outputs
-Inputs: immutable episode snapshot, current skill-set version, frozen optimizer/target model configurations, allowed experiment families, validator version and spending envelope.
+## Objective and timescales
+Select learning actions that are expected to improve future behavior, including doing nothing. Immediate recording and urgent scoped corrections; offline deeper inquiry/practice/consolidation; on-demand investigate when needed. Do not assume offline superiority. EXP-000/001 start after a prespecified sequence of working sessions using explicit trigger and frozen snapshot. Later event/idle/scheduled/predictive trigger and preemption are separate studies. New experiences queued for later snapshot. Sleep cannot silently interrupt a task or spend beyond authorization.
 
-Outputs: run manifest; analyzed evidence; valid/invalid scenarios; attempts and observations; proposed skills; gate decisions; staged skill-set version if applicable; cost and failure report.
+## Inputs, outputs and policy
+Inputs: allowed immutable episode snapshot, current active set, target/optimizer config, available task and intervention menu, approved public contracts/oracle rules, permission/quotas and reserved learning allowance. Outputs: opportunity/decision records, evidence, experiments/validity, candidates/gate receipts, version changes, costs, stop/termination reason, report. Empty candidate list is legitimate.
 
-An empty proposal set is a legitimate result.
+Collect opportunities from repeated failures, fragile successes, inefficiency, contradictions, knowledge gaps and underassessed capabilities. Use descriptive capability observations by task family, scope, sample counts, outcomes, versions and uncertainty/unknown; not a calibrated competence profile from sparse results. A successful episode can conceal a failure boundary. Weakest area is not necessarily most learnable/useful. Reserve exploratory work only when feasible; review skill interactions and retention.
 
-## Durable state machine
 ```mermaid
 flowchart TD
-  A["Snapshot and reserve"] --> B["Consolidate and hypothesize"]
-  B --> C["Validate and rank scenarios"]
-  C --> D["Execute rehearsals"]
-  D --> E["Extract bounded skills"]
-  E --> F{"Independent gate"}
-  F -->|"Pass"| G["Stage version"]
-  F -->|"Fail or inconclusive"| H["Keep evidence"]
-  G --> I["Finalize report"]
-  H --> I
+ A[Freeze snapshot and policy] --> B[Build/refresh opportunity agenda]
+ B --> C{Eligible useful operation?}
+ C -->|No| Z[Finalize report / defer]
+ C -->|Yes| D[Select action and record rationale]
+ D --> E[Consolidate / replay / investigate / explore / revalidate]
+ E --> F[Verify observations and checkpoint]
+ F --> G{Candidate justified?}
+ G -->|No| B
+ G -->|Yes| H[Freeze candidate and independent gate]
+ H --> I[Stage / activate if allowed; reject / inconclusive otherwise]
+ I --> B
 ```
+Every iteration bounded by authorization, work limits, stopping rule and validation allowance; a durable checkpoint is not an unlimited loop. Preserve existing leases, immutable artifacts, request lifecycle and activation invariants. Implement the smallest real path before general policy orchestration; adapt stages with explicit no-op/skip records and versioned transitions, not fake executions.
 
-Every stage records attempt ID, inputs and hashes, lease, outputs, usage and termination reason. Cancellation and budget exhaustion checkpoint completed work and end the run without inventing validation results.
+## Opportunity and experiment records
+Opportunity ID, type, scope/environment, evidence refs, competing explanations or uncertainty, decision affected, plausible actions and observations, recurrence/impact rationale, evidence sufficiency, expected transfer, estimated resources, priority/eligibility, alternatives, status and revisit condition. Scenario includes public task/contract, fixture/state, hypothesis, intervention, predicted observation/falsifier, invariant, reference/known fault, oracle/version, image and quotas, seed. Candidate validity must not depend only on model confidence; reference passes, fault mutation detected, reachable intervention, stable repetitions, reasonable contract accepting valid alternatives, dependency/isolation verified. Generated tests and generated solutions may share wrong assumptions; independent reviewed oracle required. Invalid scenario and cost retained, not counted as discovery.
 
-## 1. Snapshot
-Freeze episode IDs and hashes, active skills, retrieval configuration, model/optimizer versions, oracle contracts and total budget. New live sessions are queued for a later run. Validate that the input contains no final-evaluation identifiers.
+## Initial reproducible selection proposal
+The theoretical objective is expected future decision utility after observing evidence minus learning cost in compatible utility units. We do not know those distributions or units yet. The initial heuristic is ordinal, auditable and deliberately simple, not a learned or calibrated value-of-information estimator. Freeze rubric and tie/unknown handling before pilot comparisons; adjust only on development.
 
-## 2. Consolidate and hypothesize
-Find repeated failures, near misses, contradictions and fragile assumptions. A hypothesis states a causal mechanism and a falsifiable observation. “The agent should be better at concurrency” is insufficient.
+| Factor | 0 / 1 / 2 rubric (proposed) |
+|---|---|
+| Relevance R | no identified future use / plausible family relevance / repeated or independently justified high-consequence relevance |
+| Decision impact I | no action/outcome change / plausible improvement / materially different decision or important outcome |
+| Evidence E | cannot distinguish or act / informative but partial / discriminating observation or sufficient support |
+| Transfer T | instance only / related scope plausible / structural transfer rationale |
+| Cost C | low / medium / high, converted to 1 / 2 / 3 via frozen development resource thresholds; never substitute this for actual budget reservation |
 
-Example: “Saving the checkpoint before saving the output allows a restart to omit data.” Record the episode evidence, predicted fault boundary and what would falsify the hypothesis.
+Filter eligibility first: permitted, valid, feasible, accounting bound, no known decisive evidence already sufficient for a redundant experiment. For an investigative candidate with R,I,E positive, provisional score `R * I * E * (1 + T) / C`; unknown factors remain flagged (use conservative middle ordinal only when documented plausible, route unknown evidence availability to bounded exploration if feasible). Zero relevant benefit → defer, no forced experiment. Use stable seeded tie order; freeze thresholds and rationale schema. Apply rubric to investigations; simple deterministic rules route already sufficient evidence to consolidation, conflicts to revalidation and familiar tasks to replay, rather than forcing identical score units across unlike activities. Static selector M2 uses predeclared mechanism/risk checklist order and cost eligibility, does not adapt to acquired observations except common eligibility/termination. M3 updates scores after observed evidence. Same feasible experiment menu, limits, feedback, consolidation and gate; log selections, estimates, realized outcomes, decision reasons, invalid/discarded actions. Uniform selection exploratory; one-in-four random exploration is historical proposed default, not established optimal; keep disabled in primary comparison unless frozen for both policy design and analysis. Compare selector to strong fixed policy, failure frequency and uniform controls when affordable.
 
-Proposed limits: up to four hypotheses and two proposed scenarios per hypothesis per cycle. Limit output lengths at the gateway. These are defaults to calibrate on development data.
+The ordinal product imposes assumptions, can misrank rare high-impact needs, and is only a proposed initial policy. Test alternative ranking/stopping and credit assignment later. No claim of originality; candidate references HExA, FGSE, GenericAgent, MAGELLAN and decision-aware experiment design inform it (unverified; RESEARCH.md).
 
-## 3. Generate and validate scenarios
-A scenario specifies task instructions, environment fixture, intervention, expected invariant, reference implementation, deliberately faulty implementation and objective oracle.
+## Operations and stopping
+Consolidate if existing evidence sufficient; replay to compare prior approaches; investigate discriminating uncertainty; explore underassessed capabilities; revalidate conflicts/change; defer when low value/unresolvable. Preserve observations independent of candidate. Distinguish valid failure, success, invalid scenario, infrastructure error, timeout, safety failure. Store candidate knowledge with scope, exclusions, evidence/counterexamples; no universal rule from a single event. No need to produce skills each cycle. Preflight the whole bounded operation including validation. Original defaults (up to 4 hypotheses, 2 proposed scenarios each, 4 executed scenarios, 2 attempts/scenario, 2 candidates, review after 2 cycles) remain provisional engineering bounds, not research targets; actual limits set in manifest based on measured cost and feasibility.
 
-A scenario is eligible only if the reference passes, at least one relevant known fault is detected, the intervention is reachable, dependencies are available and repetitions are stable. Validate task ambiguity and scope, not just syntactic execution.
+Stop/defer on sufficient evidence, repeated noninformative tests, no feasible discriminating action, no worthwhile remaining decision change, invalid contract, stale snapshot/baseline, active work resource conflict, exhausted time/resources or budget uncertainty. Hard safety/permission/billing stop deterministic. Record why and whether resume/revisit appropriate. No automatic resends of outstanding requests. No unbounded recursive model calls. If one candidate activates, others validated against old set must revalidate. Validation feedback bounded per EXPERIMENTS. Passing a small gate doesn't establish no population regressions. A finalized run is not evidence of successful learning.
 
-Generated task descriptions and generated tests can share the same mistaken assumption. Use a fixed reviewed oracle contract and independent review/mutation checks. Mark invalid or inconclusive scenarios and count their full cost; never convert them to successful failure discoveries.
-
-## 4. Select experiments
-Proposed first selector: normalized relevance × suspected impact × uncertainty × testability, divided by conservative estimated execution cost. Each factor is ordinal (0, 0.5, 1), assigned from explicit rules and logged; the result is a heuristic, not a calibrated value-of-information estimate.
-
-Reserve a small fixed exploration fraction (one in four selections where enough candidates exist) for random eligible scenarios. Tie-breaking uses a logged seed. Compare against uniform selection from the identical candidate pool in an exploratory ablation. If candidate counts are too small, report that H3 was not meaningfully tested.
-
-Start with up to four executed scenarios per cycle and at most two target attempts each. All calls, including generation and judging, consume the same run allowance. Do not automatically scale counts because a task is difficult.
-
-## 5. Execute
-Create a fresh task environment for each attempt. Freeze the target agent and current skill set; retain its solution, trace and test outputs. A fault injection is a controlled local fixture, not a real service attack.
-
-Classify task failure, invalid scenario, agent timeout, infrastructure failure and safety violation separately. No reward is based solely on the optimizer's opinion.
-
-## 6. Extract candidate skills
-Propose at most two compact skills per cycle. Each must specify procedure, scope, exclusions, evidence and known limits. Generalize beyond file names and exact answers. Exclude hidden test content, final-task hints, secrets and executable side effects.
-
-The default candidate is declarative text. Any future executable skill needs a separate code-review and sandbox policy.
-
-## 7. Independent gate
-Freeze the candidate hash, then run paired with/without tests on independently authored validation tasks, plus a retention panel and incompatible-applicability cases. The optimizer may receive a bounded decision/reason; do not expose hidden oracle implementation.
-
-Proposed pilot rule: at least one paired task improvement, no observed paired regressions on the prespecified retention panel, no forbidden-action violations, and no scope misuse on exclusion cases. Require the configured repetitions to agree; otherwise return inconclusive. These small-sample engineering gates do not establish a population regression rate or scientific significance.
-
-Cap candidate attempts and validation queries (initially two candidates per cycle; no more than two cycles before reviewing the protocol). Log all rejected candidates. Repeated gate reuse can overfit, so rotate reserved validation panels or stop and design a new development round. The final test remains separate.
-
-## 8. Stage, activate and report
-Write immutable skill and gate records before creating a proposed skill set. Automatic activation is allowed only inside the controlled experimental condition under its frozen protocol. Do not write into a developer's real agent memory files by default.
-
-Each report states: attempted hypotheses; invalid scenarios; executed attempts; genuine discovered faults; candidates accepted/rejected/inconclusive; total usage; interrupted work; active set before/after; limitations. A staged skill must link back to the original evidence.
-
-## Recovery and stopping
-Resume completed stages by matching hashes. Promotion is idempotent. Retries are bounded and budgeted; an unknown provider charge remains reserved. Stop on budget uncertainty, resource policy violation, invalid oracle assumptions, inaccessible required evidence or stale parent skill-set version.
-
-A “sleep complete” status means the workflow finalized. It never means “learning succeeded” unless a separate evaluation supports that claim.
+## Long-term adaptation
+Log downstream validation/development outcomes, retrieval/use, costs and learning-run IDs for later controlled policy learning. Attribution across several investigations/skills is hard; compare fixed vs adapted policies, evidence withdrawal, randomized skill exposure on reserved development tasks. No final evaluation feedback, policy rewriting, weights or permission changes in initial study. See RESEARCH_QUESTIONS.md.

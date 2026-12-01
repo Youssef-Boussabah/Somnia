@@ -1,37 +1,32 @@
-# Somnia — fourteen-day initial sprint
-Version 0.1 · Documentation prepared 18 November 2026
+# Somnia — gate-driven roadmap
+v0.2.1 | 30 November 2026, reconciled 1 December 2026 | Proposed working-day schedule, not a promise or release date
 
-Day 1 means the first implementation working day. The project has not already completed it. If implementation starts 19 November and proceeds daily, Day 14 is 2 December 2026 (America/Toronto). This is an illustrative calendar, not a committed deadline. The earlier December 1 target assumed a November 17 start.
+Initial fourteen-day sprint remains an ambition; preserve evidence standards. Work already performed on foundation does not imply all gates passed. No forced final study or deadline-driven publication. Replan based on user availability, validated tasks and cost.
 
-Plan around roughly 3–5 focused user hours per working day, assisted by scoped coding sessions. Research uncertainty, access and workload may change the schedule. Preserve evidence standards; reduce scope when necessary.
+| Phase | Outcome / gate |
+|---|---|
+| 0 foundation | Mock cycle and durability implemented; recorded tests, no research result. Review/push completed at `27f372c`; open engineering blockers remain. |
+| 1 research/design | Fourteen discussions + final prior-art/dashboard review; documentation v0.2 and v0.2.1 (D061), open-question register; applied locally and reconciled 1 Dec 2026, user review/commit. Candidate literature references still require verification. |
+| 2 feasibility (EXP-000) | Assignment B1 public deterministic scorer, shared runner interface, verified sandbox/evaluator isolation, provider preflight, real learning cycle with actual evidence and gate. |
+| 3 mechanism (EXP-001) | Calibration/pilot, M3 vs M2 (M0/M1 supporting), independent frozen protocol if feasible, valid cost/variance/uncertainty. |
+| 4 system comparison (EXP-002) | Faithful pinned strong comparator and independent assessment; narrower claim if adaptation incomplete. |
+| 5 continual learning | Retention, scope/compaction, interference, multi-cycle adaptation and timing comparisons. |
+| 6 replication/integration | Different models/domains; controlled SDK/MCP, opt-in real sessions, real-data research console. |
+| 7 advanced research | Learning-policy adaptation; world models or weight consolidation as separate studies. |
 
+Phases may overlap only with explicit scope/ownership/access boundaries. Do not launch all agents at once. Frontend is secondary and can begin a small 2D view once report contracts stable; no first-cycle dependency.
+
+## Next fourteen working days (illustrative allocation)
 | Days | Work | Exit evidence |
 |---|---|---|
-| 1–2 | Environment, contracts, database migrations, benchmark development and pinned comparator audit | Reproducible mock run, reviewed oracles, frozen pilot plan, no leakage |
-| 3–4 | Minimal reference agent and one durable sleep cycle | Snapshot → rehearsal → candidate → gate → report; restart-safe |
-| 5–6 | Scenario validity, scope-aware skills and comparable B3 adapter | Known faults detected; invalid scenarios rejected; budgets enforced |
-| 7 | Paid pilot only after preflight | Cost, variance, fairness and feasibility report |
-| 8–10 | Address pilot findings; minimal real-data dashboard | Bounded documented changes; no final-test exposure |
-| 11–12 | Freeze method; retention/robustness checks; final assessment if affordable | Immutable manifests and complete paired result records |
-| 13–14 | Analyze, reproduce key records, package report and release candidate | Honest technical report, recovery check and documented limits |
+| 1–2 | Apply specs; Codex Assignment B1 trusted scorer, joint reference/scorer contract | Valid/fault/missing pair, root IDs, no hidden data; review public interface |
+| 3–5 | Reference runner + sandbox + isolated evaluator/gateway design | Verified containment, deterministic scoring, receipt/digest boundary, manifest requirements |
+| 6–8 | Real provider only after preflight/authorization; implement minimal real sleep cycle | Genuine trace, intervention/evidence, independent gate outcome, retrieval/report, restart safety |
+| 9–10 | Calibrate model, supplied-skill diagnostic, task difficulty and costs | Select model/harness on dev; pilot feasibility and protocol amendments |
+| 11–12 | Mechanism pilot if feasible | Matched M2/M3 results, run/root dependence, actual resource use, no final exposure |
+| 13–14 | Analyze, reproduce selected records, review | Technical/pilot report including limits, failures and next decision; no fabricated improvement |
 
-## Gates that override dates
-G0: Source audit complete enough to name the comparator honestly; actual model access and spending controls verified; no claim of novelty based on missing evidence.
+Gate failures override dates. No generated code until sandbox tested. No paid run until BUDGET preflight + user authorization. No independent assessment until all isolation and manifest checks pass. Pilot precedes sample size and final freeze. Propose additional funding if justified by precision, robustness or replication; seek explicit approval. Reduce UI polish, integration, or low-value extras first; protect valid oracles, strong comparator, complete accounting and independent evaluation. Negative/inconclusive results guide changes; if no benefit, investigate or stop the mechanism instead of adding modules for a positive chart.
 
-G1: Reference tasks/oracles reviewed; learner cannot access sealed evaluation; mock cost/lease/promotion tests pass; task sandbox has verified limits.
-
-G2: A real bounded cycle finishes with traceable outcomes and no hidden state contamination. It may reject every candidate.
-
-G3: Pilot demonstrates study feasibility within remaining funds. Otherwise publish an engineering/pilot report and defer larger claims.
-
-G4: Final artifacts frozen before final scoring; no checkpoint tuning on final results; report includes all costs, uncertainty and deviations.
-
-## Scope reduction order
-Defer 3D polish, broad MCP/native agent adapters, extra models, secondary ablations and additional task domains. Keep the main comparator, valid oracles, budget control, independent final assessment and truthful reporting.
-
-If the method is ineffective, investigate validity, retrieval, applicability, transfer and cost. Do not keep adding modules until a positive chart appears.
-
-## After the sprint
-Based on results: replicate with another model; strengthen independent task coverage; study longer sequences of sleep cycles; improve experiment selection; add SDK/MCP integration and real-session opt-in ingestion. Weight training and publication strategy remain later research decisions.
-
-A negative result can finish the sprint successfully as a documented research result. Long-term continuation depends on what it teaches us.
+## Publication and mentorship
+Work as if others will inspect artifacts: dated journal, source register, pinned comparator, study manifest, protocol changes, analysis script, costs, limitations, negative results and reproducible bundle. Technical report can document feasibility; workshop/preprint/conference/journal only when evidence supports actual contribution. Preprint is not peer review. Potential venues: AAMAS, ICLR, ICML, NeurIPS, AAAI, TMLR and relevant workshops; verify current calls, deadlines, AI disclosure, artifact and authorship rules at submission. No confirmed target or acceptance claim. Mentor may critique methodology, help position publication and guide endorsement if needed; actual participation/meeting outcome not assumed. Research lead retains direction and responsibility; credit contributors appropriately, disclose substantive AI assistance per venue. User must authorize release; check code/data licenses, privacy and sealed materials before publishing. No public result until evidence supports it.
