@@ -294,3 +294,11 @@ EXPORTED_MODELS: dict[str, type[BaseModel]] = {
     "scenario_spec": ScenarioSpec,
     "execution_result": ExecutionResult,
 }
+
+
+# ---------------------------------------------------------------- shared reference-execution contracts (A2.1)
+# Defined in reference_contracts.py; registered here so `somnia contracts export` and the drift test cover them.
+# Evaluator-private records (plan, attempts, private scores) and the A2.2 assessment messages are NOT registered.
+from .reference_contracts import REFERENCE_EXPORTED_MODELS  # noqa: E402
+
+EXPORTED_MODELS.update(REFERENCE_EXPORTED_MODELS)

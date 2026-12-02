@@ -232,6 +232,39 @@ def cmd_demo(a):
     print(f"(retrieval_log={res.retrieval_log_id}, set v{res.skill_set_version}, tokens={res.token_count})")
 
 
+def _require_0004(conn) -> None:
+    if {m["version"]: m["state"] for m in status(conn)}.get(4) != "ok":
+        sys.exit("this database is not at migration 0004; reference commands never migrate (A2.1)")
+
+
+def cmd_reference(a):
+    """Reference-run operator views and actions (A2.1). They never migrate and never send a provider request."""
+    from . import reference
+    from .reference_demo import run_demo
+    s = Settings.from_env()
+    conn, art = connect(s.database_url), ArtifactStore(s.artifact_dir)
+    _require_0004(conn)
+    if a.sub == "demo":
+        _print(run_demo(lambda: connect(s.database_url), art))
+        return
+    rid = uuid.UUID(a.run_id)
+    if a.sub == "status":
+        _print(reference.status(conn, rid))
+    elif a.sub == "accounting":  # authoritative ledger rows by owner, with a dated non-authoritative snapshot
+        _print(reference.accounting_ref(conn, rid).model_dump())
+    elif a.sub == "verify":
+        problems = reference.verify_reference_run(conn, art, rid, expected_request_sha256=a.request_sha256)
+        _print({"ok": not problems, "problems": problems})
+        if problems:
+            sys.exit(1)
+    elif a.sub == "close":
+        res = reference.close_blocked(conn, art, rid, actor=a.actor, reason=a.reason)
+        _print({"status": res.status, "termination": res.termination,
+                "note": "outstanding requests and liabilities are unchanged; closure authorizes no resend or retry"})
+    elif a.sub == "recover":
+        _print({"disposition": reference.recover(conn, art, rid, worker_id=a.worker_id or f"recover-{uuid.uuid4().hex[:8]}")})
+
+
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(prog="somnia", description="Somnia foundation CLI (mock mode only)")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -287,6 +320,18 @@ def main(argv: list[str] | None = None) -> None:
     x = co.add_parser("export"); x.add_argument("dir", nargs="?", default="contracts/v1")
     x.set_defaults(fn=cmd_contracts_export)
     x = sub.add_parser("demo"); x.add_argument("--slug"); x.set_defaults(fn=cmd_demo)
+    rf = sub.add_parser("reference", help="A2.1 reference runs (development, mock, MOCK_MICRO)").add_subparsers(
+        dest="sub", required=True)
+    x = rf.add_parser("demo", help="trusted CAD 0 demonstration (needs a database already at 0004)")
+    x.set_defaults(fn=cmd_reference)
+    for name in ("status", "accounting", "verify", "close", "recover"):
+        x = rf.add_parser(name); x.add_argument("run_id"); x.set_defaults(fn=cmd_reference)
+        if name == "verify":
+            x.add_argument("--request-sha256", help="the scheduler's independently retained request commitment")
+        if name == "close":
+            x.add_argument("--actor", required=True); x.add_argument("--reason", required=True)
+        if name == "recover":
+            x.add_argument("--worker-id")
 
     args = p.parse_args(argv)
     args.fn(args)

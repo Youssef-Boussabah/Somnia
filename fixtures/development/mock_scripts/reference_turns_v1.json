@@ -1,0 +1,11 @@
+{
+  "script_id": "reference_turns_v1",
+  "synthetic": true,
+  "label": "SYNTHETIC development fixture for the A2.1 reference-run lifecycle driver. Scripted mock replies; not a model, not a solve attempt, not a measurement.",
+  "responses": {
+    "reference-turn.v1": {
+      "action": "continue",
+      "note": "SYNTHETIC mock turn: no solution is attempted in A2.1"
+    }
+  }
+}

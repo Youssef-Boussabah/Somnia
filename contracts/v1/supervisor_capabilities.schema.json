@@ -1,0 +1,109 @@
+{
+  "additionalProperties": false,
+  "description": "What the executing supervisor can enforce and observe. Unlisted limits are unsupported (admission refuses).",
+  "properties": {
+    "enforced": {
+      "items": {
+        "enum": [
+          "max_turns",
+          "max_tool_requests",
+          "max_input_tokens_per_call",
+          "max_output_tokens_per_call",
+          "max_total_output_tokens",
+          "max_knowledge_tokens",
+          "sandbox_wall_ms_total",
+          "run_watchdog_ms",
+          "container.memory_bytes",
+          "container.cpu_millicores",
+          "container.pids",
+          "container.workspace_bytes",
+          "container.tmp_bytes",
+          "container.file_size_bytes",
+          "container.open_files"
+        ],
+        "type": "string"
+      },
+      "title": "Enforced",
+      "type": "array"
+    },
+    "image_id": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Image Id"
+    },
+    "not_exercised": {
+      "items": {
+        "enum": [
+          "max_turns",
+          "max_tool_requests",
+          "max_input_tokens_per_call",
+          "max_output_tokens_per_call",
+          "max_total_output_tokens",
+          "max_knowledge_tokens",
+          "sandbox_wall_ms_total",
+          "run_watchdog_ms",
+          "container.memory_bytes",
+          "container.cpu_millicores",
+          "container.pids",
+          "container.workspace_bytes",
+          "container.tmp_bytes",
+          "container.file_size_bytes",
+          "container.open_files"
+        ],
+        "type": "string"
+      },
+      "title": "Not Exercised",
+      "type": "array"
+    },
+    "sandbox": {
+      "enum": [
+        "absent",
+        "docker"
+      ],
+      "title": "Sandbox",
+      "type": "string"
+    },
+    "schema_version": {
+      "maximum": 1,
+      "minimum": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "supervisor_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,95}$",
+      "title": "Supervisor Id",
+      "type": "string"
+    },
+    "unobservable": {
+      "items": {
+        "enum": [
+          "workspace_collected_file_bytes",
+          "workspace_peak_allocated_bytes",
+          "cpu_usage_ms",
+          "pid_limit_hits"
+        ],
+        "type": "string"
+      },
+      "title": "Unobservable",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "supervisor_id",
+    "sandbox",
+    "image_id",
+    "enforced",
+    "not_exercised",
+    "unobservable"
+  ],
+  "title": "SupervisorCapabilities",
+  "type": "object"
+}

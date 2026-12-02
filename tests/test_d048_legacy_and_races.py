@@ -131,7 +131,7 @@ def test_legacy_retry_is_reused_but_the_original_hold_stays_until_its_own_eviden
     env = lg["run"]["envelope_id"]
     assert held_and_confirmed(conn, env) == (0, RETRY_USAGE)  # pre-0003: the original's hold was released at 0
 
-    assert migrate(conn) == [3]
+    assert migrate(conn) == [3, 4]
     # The migration does not supersede the original attempt: a retry receipt says nothing about its bill.
     assert n(conn, "SELECT count(*) AS n FROM provider_request_abandonments") == 0
     assert [r["reservation_id"] for r in budget.outstanding_requests(conn, lg["pid"])] == [lg["orphan"]]
@@ -168,7 +168,7 @@ def test_legacy_late_response_is_recorded_once_with_its_prompt_unknown(legacy_db
     x = 0 if estimate == "zero" else LATE_USAGE
     lg = legacy_rows(conn, art, retried=retried, operator_micro=x)
     env, pid, orphan = lg["run"]["envelope_id"], lg["pid"], lg["orphan"]
-    assert migrate(conn) == [3]
+    assert migrate(conn) == [3, 4]
     retry_usage = RETRY_USAGE if retried else 0
     assert held_and_confirmed(conn, env) == (BOUND - x, retry_usage + x)  # residual = bound - operator figure
 

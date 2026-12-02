@@ -120,6 +120,51 @@ class FixtureError(SomniaError):
     """A development fixture or mock script is malformed or not labelled synthetic."""
 
 
+class OwnershipViolation(IntegrityFailure):
+    """An execution-owner, call-attempt, fencing or provenance invariant was violated (SQLSTATE SO001)."""
+
+
+class ReferenceLifecycleViolation(IntegrityFailure):
+    """A reference-run lifecycle or event-prefix rule was violated (SQLSTATE SO002)."""
+
+
+class PermitNotAcquired(SomniaError):
+    """Another sender already holds the send permit for this reservation; this caller must not send (C02)."""
+
+
+class TurnAlreadyAttempted(SomniaError):
+    """A2 reference runs attempt at most one call per turn; there is no in-run resend."""
+
+
+class AdmissionRejected(SomniaError):
+    """The reference-run request was not admitted. ``reason`` is a stable code; no run or hold was created."""
+
+    def __init__(self, reason: str, detail: str = ""):
+        super().__init__(f"{reason}: {detail}" if detail else reason)
+        self.reason = reason
+
+
+class ExecutionConfigurationRejected(SomniaError):
+    """The executing runner, provider, script or gateway does not match the admitted request (A2.1-R01). Raised
+    before any claim, reservation or send; the run stays admitted and unexecuted."""
+
+    def __init__(self, reason: str, detail: str = ""):
+        super().__init__(f"{reason}: {detail}" if detail else reason)
+        self.reason = reason
+
+
+class DeadlineExceeded(SomniaError):
+    """The reference run's whole-run deadline passed (A2.1-R01). ``sent`` says whether a provider call was in flight
+    (its permit stays open and its hold uncertain until its own evidence arrives) or nothing was sent. ``stage``
+    (A2.1-R02) says where the deadline stopped the call: ``before_admission`` (nothing reserved), ``before_permit``
+    or ``before_permit_commit`` (hold released as unsent; no permit), ``not_dispatched_after_permit`` (permit ended
+    'not_sent'; provider never invoked) or ``pending`` (dispatched before the deadline, still running)."""
+
+    def __init__(self, message: str, *, sent: bool, reservation_id=None, stage: str = "unspecified"):
+        super().__init__(message)
+        self.sent, self.reservation_id, self.stage = sent, reservation_id, stage
+
+
 _SQLSTATE_MAP: dict[str, type[SomniaError]] = {
     "SM001": ImmutableRecordError,
     "SB001": BudgetExceeded,
@@ -129,6 +174,8 @@ _SQLSTATE_MAP: dict[str, type[SomniaError]] = {
     "SA001": ActivationInvariantViolation,
     "SB003": BudgetFrozen,
     "SR001": InvalidRequestResolution,
+    "SO001": OwnershipViolation,
+    "SO002": ReferenceLifecycleViolation,
 }
 
 

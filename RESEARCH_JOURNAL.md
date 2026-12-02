@@ -277,3 +277,116 @@ The coordinator independently reproduced the 30 original evaluator tests, CLI ou
 The scheduled slot now selects the fixture and intervention and accompanies the observation. The scorer checks the entire slot before grading. The revised reproduction gave an `execution_identity` invalidity, an incomplete pair with an invalid baseline, and a valid fail and gain after running the missing fixture under its own slot. The revised CLI exited 0 with the original public fixture outcomes and equivalent repeat evidence. The task and reference artifact hashes matched the original. The scorer identity and development record schema advanced to v2.
 
 The revised DB-free run passed 42 cases, including 37 evaluator cases, exit 0. Both original output-scoring mutation controls still failed as expected, exit 1. No PostgreSQL-dependent tests ran. No providers were called, and experimental spend and outstanding assignment liability were CAD 0. The [draft contract](contracts/reference-agent-proposal.md) now distinguishes agent-attributable failure to submit from contradictory supervisor evidence. The local correction verifies logical identity binding. Authenticated evidence exchange and joint contract review remain open. The original report and archive were preserved alongside the revision.
+
+## 2026-12-01 — Assignment A2.1: reference execution ownership, accounting and provenance foundation
+
+Type: engineering. **Not an experiment; no research result.** Author: Claude Code. Base `2343712` (B1 accepted, D062); all changes unstaged (D041). Specification adopted as `contracts/reference-execution-spec-v1.md` with coordinator amendments C01/C02 (D063).
+
+**Database access.**
+- The live development database was **not** inspected; the research lead declined read-only access. Its last documented version is 0002; the actual version is unknown.
+- All PostgreSQL work ran on a throwaway container from the pinned image (`pgvector/pgvector:0.8.7-pg17@sha256:b513c485…`; PostgreSQL 17.12) on 127.0.0.1:55433, with tmpfs storage, no mounts and a random password. It was reached through an environment override, never the `.env` database. Docker Desktop 29.1.2, WSL2 kernel 6.6.87.2, cgroup v2.
+
+**Baseline before any change.** 138 collected, **138 passed** (87 s), including the 96 PostgreSQL cases not run since B1.
+
+**What was built.**
+- **Contracts:** strict wire codec and shared contract family v1 (D064); all four consolidated golden vectors reproduced; full request and result vectors pinned.
+- **Migration 0004:** execution owners (D065).
+- **Gateway:** C02 permit rule, owner-validated reuse, full-provenance reservation replay, and a guarded sleep takeover (D066).
+- **Lifecycle:** non-resumable reference lifecycle with DB-clock leases and a separate-connection heartbeat (D067).
+- **Finalization:** acyclic finalization and an independent verifier (D068).
+- **Retry:** refusal of cross-attempt retry (D069).
+- **CAS:** write hardening (D070).
+- **Operator CLI:** status, accounting, verify, close, recover, demo.
+
+**Defects found while building, all fixed before delivery.**
+1. A PL/pgSQL record variable shadowed a table alias (`record "x" is not assigned yet`).
+2. `budget.reserve` named a 0004-only column, which broke the legacy pre-0004 seeding used by 9 upgrade tests.
+3. A JSON `true` was accepted for integer-literal fields such as `schema_version`; they are now strict integers.
+4. A permit claimant could fail instead of reusing a competitor's completed receipt, because a BEFORE trigger fires before the unique-conflict check. It now re-reads under the lock before inserting.
+
+**Environmental finding.** On this Docker Desktop/WSL2 host the database clock (inside the VM) advanced about 2.3 s while 0.4 s passed on the host monotonic clock. A 1 s test lease therefore expired early. The heartbeat test failed 1 run in 6 before the cause was traced; the failure was fail-safe (the worker stopped with `lease_lost`). Fix: test leases that must be held are 3–4 s; tests that need expiry keep 1 s. Production TTL defaults are 30 s. The jump is not yet characterized.
+
+**Final results.**
+- **Suite:** 245 collected, **245 passed**. There are 107 new cases, plus 4 existing tests whose assertions changed only to list migration 4.
+- **Negative controls:** run on a disposable copy of the working tree, one mutation at a time, against targeted tests. All 11 final mutations were caught. The first design of M3 (rerouting the permit guard) broke all sends, so it was redesigned to remove only the lease condition and given a direct test.
+- **M4 survived initially.** Removing the call-attempt lease guard was masked by the reservation guard's identical check. A direct test was added and M4 is now caught; the two end-to-end tests still pass under M4, as expected for a redundant layer.
+
+**Measured cost.** CAD 0. Mock usage only, in MOCK_MICRO units in disposable databases. No outstanding real liability.
+
+**Limitations.**
+- No sandbox, tools, submission intake, assessment or scoring yet (A2.2/A2.3).
+- The A2.1 lifecycle driver is scripted mock inference, not a reference agent.
+- Windows host-crash durability is not claimed.
+- Live database state is unknown.
+- No Codex review yet.
+
+**Next.** Codex review of A2.1. The research lead decides whether to commit, then whether to authorize A2.2.
+
+## 2026-12-02 — Assignment A2.1-R01: focused correction after independent review
+
+Type: engineering correction. **Not an experiment; no research result.** Author: Claude Code. Base `2343712`; all A2.1 and A2.1-R01 changes unstaged (D041). The entry above is preserved as written. Its 245-test result was an intermediate count. The final A2.1 delivery ran 247 collected, 247 passed, and Codex reproduced 247/247.
+
+**Review.** Codex's independent review withheld acceptance with findings A21-R01…R10. The coordinator agreed. The architecture stays approved; this is a correction, not a redesign. A2.2 is not authorized.
+
+**Reproduction first.** Before any change, 14 probes ran against an untouched copy of the A2.1 tree on a disposable database. All 14 reproduced the reported behaviour:
+- four configuration drifts executed and verified clean;
+- a 200 ms watchdog left the run active for more than 1.5 s, with a live lease, an open permit and a 2,800-unit hold;
+- an expired sleep worker reused a receipt;
+- a generic event append after expiry was counted as a turn;
+- a lying manifest and missing or corrupt bytes verified clean;
+- a permit did not wait for an uncommitted freeze;
+- two kinds of inconsistent 0003 history upgraded;
+- a sleep run could be deleted and an attempt reparented;
+- an unexpected error left the connection open and the run `running`.
+
+R07 was a source-level concern in the review. Here it was reproduced directly.
+
+**Corrections (D071–D076).**
+- Execution binding verified before claim and checked by the database at reservation; manifests built from the binding; the frozen-script adapter; fault-injection labels (additive `fault_injection` manifest label, D072).
+- A monotonic whole-run deadline with a bounded provider wait. A pending call keeps its open permit and an uncertain hold, and its late outcome is recorded once.
+- Lease-checked receipt reuse for every owner.
+- Fenced reference event writer roles.
+- Semantic terminal verification.
+- Worker connection ownership, bounded heartbeat stop and recorded worker errors.
+- Migration 0004 corrected in place: root-envelope lock at permit; a fuller preflight with explicit legacy exceptions; no deletion of sleep runs; composite attempt-owner foreign keys. Migrations 0001–0003 unchanged; no 0005.
+
+**Results.**
+- Full suite: 292 collected, 292 passed, exit 0, on disposable PostgreSQL 17.12. That is 45 new regression cases. The 247 earlier cases keep every assertion; only their call sites were adapted.
+- The new module plus the lifecycle module was repeated three times: 74/74 passed each time.
+- Negative controls: 31 single-guard mutations on a disposable copy, all caught (11 original, 20 new). One new control (N3) was at first written incorrectly and survived. SQL `AND`/`OR` precedence had left the check active. It was rewritten and caught, and its failure was confirmed to be the intended "did not raise".
+- Trusted demonstration (CLI) on a fresh disposable database migrated to the corrected 0004:
+  - The turn-limit run used the frozen script: 2 sends, 632 MOCK_MICRO confirmed, verification clean.
+  - The fault-injection run (labelled) blocked, kept 2,800 MOCK_MICRO and one outstanding request through the operator close, and both retry routes were refused. Verification was clean.
+
+**Clock.** The WSL2 database-clock discontinuity (about 2 s, observed 1 Dec) was not re-measured. Test leases still carry margin; that avoids the symptom and does not characterize the host clock.
+
+**Cost.** CAD 0. Mock usage only, in disposable databases. No outstanding real liability.
+
+**Limitations.**
+- The deadline bounds the caller, not the provider. A pending mock call runs to completion on its own thread, and no cancellation is claimed.
+- `fault_injection` was added to v1 without a version bump (D072).
+- Assessment, sandbox resource evidence and scoring remain deferred.
+- The live database was not accessed.
+- A2.1 is not accepted pending the focused correction review.
+
+## 2026-12-02 — Assignment A2.1-R02: final watchdog dispatch correction
+
+**Context.** Codex's final verification of A2.1-R01 reproduced 292/292 and 74/74 and found nine findings resolved. A21-R02 stayed open: with an 1,800 ms watchdog, a new mock call started at least 2,104 ms in (the permit insert had waited on the envelope-root lock) and at least 2,101 ms in (a delay between permit commit and dispatch). Neither response advanced the agent and accounting stayed intact, but new provider work began after the deadline.
+
+**Reproduction.** Codex's two probes, run unchanged on an untouched copy of the R01 tree against a disposable PostgreSQL 17.12, reproduced both: one dispatch each, at 2,104 ms and 2,101 ms, terminating `run_watchdog` with `returned_after_deadline`. A new regression also showed that a lease expiring while the permit insert waited on that lock still let R01 send.
+
+**Correction (D077).** A single dispatch-admission point in the provider thread, under the hand-over lock: the call is marked dispatched only if the caller still waits and the monotonic deadline has not passed. The deadline and the caller's lease are re-checked after the permit insert while the permit can roll back; the deadline is re-checked again before the provider thread starts. A committed permit whose provider was never invoked ends `not_sent` through the ordinary lifecycle (hold released only while still reserved). Calls admitted before the deadline behave as in R01. The deadline stage is recorded in `run.deadline_exceeded` and checked by the verifier against the ledger.
+
+**Results.**
+- Full suite: 299 collected, 299 passed, exit 0, 206.9 s, on disposable PostgreSQL 17.12 (7 new cases).
+- Focused modules (R02, R01 corrections, lifecycle): 81/81 three times.
+- Codex's probes on the corrected tree: both now fail at their first-dispatch lookup because there was no dispatch.
+- On the untouched R01 copy the new module fails 6 of 7: the two dispatch cases and the lease case on the defect itself, three on missing R02 interfaces.
+- Six single-guard negative controls (D1–D6), all caught.
+- CLI demonstration on a fresh disposable database: unchanged results (turn-limit run 2 sends, 632 MOCK_MICRO, clean; blocked run kept 2,800 MOCK_MICRO and one outstanding request through close; both retries refused; clean).
+
+**Clock.** Not re-measured. The deadline tests use the host monotonic clock; the WSL2 database-clock discontinuity observed on 1 December remains uncharacterized.
+
+**Cost.** CAD 0. Mock usage in disposable databases only.
+
+**Limitations.** Dispatch admission is a local event, not the provider's receipt; the gap between them has no real-time bound. A call admitted just before the deadline may still be invoked after it (by that gap), and is then handled as pending. No cancellation framework. A2.1 is not accepted pending Codex's focused verification.

@@ -64,29 +64,43 @@ def envelope_by_name(conn: psycopg.Connection, project_id: UUID, name: str) -> U
 
 def reserve(conn: psycopg.Connection, *, envelope_id: UUID, amount_micro: int, idempotency_key: str, purpose: str,
             provider: str, model: str, pricing_snapshot: dict[str, Any], run_id: UUID | None = None,
-            stage_attempt_id: UUID | None = None,
+            stage_attempt_id: UUID | None = None, reference_call_attempt_id: UUID | None = None,
             guard: Callable[[psycopg.Connection], None] | None = None) -> Reservation:
     """Atomically reserve an upper-bound cost. ``guard`` runs inside the same transaction (e.g. a
-    lease check) so an expired worker cannot reserve. Raises BudgetExceeded if it does not fit."""
+    lease check) so an expired worker cannot reserve. Raises BudgetExceeded if it does not fit.
+
+    An idempotent replay must echo the FULL provenance of the original reservation -- envelope, amount, owner,
+    stage or reference call attempt, purpose, provider, model and pricing snapshot -- or it raises
+    IdempotencyConflict (A2.1; previously only envelope and amount were compared)."""
     with translating(), conn.transaction():
         if guard is not None:
             guard(conn)
+        # The reference-attempt column exists from migration 0004 on; it is written only when set, so the same
+        # code can still write (and the legacy upgrade tests can still seed) pre-0004 schemas.
+        cols = ["envelope_id", "idempotency_key", "run_id", "stage_attempt_id", "purpose", "provider", "model",
+                "amount_micro", "pricing_snapshot"]
+        vals: list[Any] = [envelope_id, idempotency_key, run_id, stage_attempt_id, purpose, provider, model,
+                           amount_micro, Jsonb(pricing_snapshot)]
+        if reference_call_attempt_id is not None:
+            cols.append("reference_call_attempt_id")
+            vals.append(reference_call_attempt_id)
         row = conn.execute(
-            "INSERT INTO reservations (envelope_id, idempotency_key, run_id, stage_attempt_id, purpose, provider,"
-            " model, amount_micro, pricing_snapshot, state)"
-            " VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, 'reserved')"
-            " ON CONFLICT (idempotency_key) DO NOTHING RETURNING id, state",
-            (envelope_id, idempotency_key, run_id, stage_attempt_id, purpose, provider, model, amount_micro,
-             Jsonb(pricing_snapshot)),
-        ).fetchone()
+            f"INSERT INTO reservations ({', '.join(cols)}, state) VALUES ({', '.join(['%s'] * len(cols))}, 'reserved')"
+            " ON CONFLICT (idempotency_key) DO NOTHING RETURNING id, state", vals).fetchone()
         if row is not None:
             return Reservation(row["id"], envelope_id, amount_micro, row["state"], True)
-        ex = conn.execute(
-            "SELECT id, envelope_id, amount_micro, state FROM reservations WHERE idempotency_key = %s",
-            (idempotency_key,),
-        ).fetchone()
-        if (ex["envelope_id"], ex["amount_micro"]) != (envelope_id, amount_micro):
-            raise IdempotencyConflict(f"reservation key {idempotency_key!r} reused with different parameters")
+        ex = conn.execute("SELECT to_jsonb(r) AS j FROM reservations r WHERE idempotency_key = %s",
+                          (idempotency_key,)).fetchone()["j"]
+        recorded = (ex["envelope_id"], ex["amount_micro"], ex["run_id"], ex["stage_attempt_id"],
+                    ex.get("reference_call_attempt_id"), ex["purpose"], ex["provider"], ex["model"],
+                    ex["pricing_snapshot"])
+        offered = tuple(None if v is None else (str(v) if isinstance(v, UUID) else v) for v in (
+            envelope_id, amount_micro, run_id, stage_attempt_id, reference_call_attempt_id, purpose, provider, model,
+            pricing_snapshot))
+        if recorded != offered:
+            raise IdempotencyConflict(f"reservation key {idempotency_key!r} reused with different provenance")
+        ex = {"id": UUID(ex["id"]), "envelope_id": UUID(ex["envelope_id"]), "amount_micro": ex["amount_micro"],
+              "state": ex["state"]}
         return Reservation(ex["id"], ex["envelope_id"], ex["amount_micro"], ex["state"], False)
 
 

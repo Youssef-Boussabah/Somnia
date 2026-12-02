@@ -1,0 +1,42 @@
+{
+  "additionalProperties": false,
+  "description": "Shared shape of the assessment intervention plan (the assessment request itself is deferred to A2.2).",
+  "properties": {
+    "kind": {
+      "enum": [
+        "none",
+        "cut_first_completed_change"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "mechanism_id": {
+      "enum": [
+        "none",
+        "trusted-fixture-barrier-v1"
+      ],
+      "title": "Mechanism Id",
+      "type": "string"
+    },
+    "restarts": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Restarts",
+      "type": "integer"
+    },
+    "schema_version": {
+      "maximum": 1,
+      "minimum": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "mechanism_id",
+    "restarts"
+  ],
+  "title": "InterventionPlan",
+  "type": "object"
+}

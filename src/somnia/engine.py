@@ -166,7 +166,10 @@ class SleepWorker:
             orphans = self.conn.execute(
                 "SELECT id FROM reservations WHERE run_id = %s AND state = 'reserved'", (run_id,)).fetchall()
             for o in orphans:  # a predecessor may have sent these calls: never assume they were free
-                self.conn.execute("UPDATE reservations SET state = 'uncertain', resolution_note = %s WHERE id = %s",
+                # Guarded on 'reserved' (A2.1): a late receipt that settled the hold meanwhile wins, instead of the
+                # takeover failing on a spurious settled -> uncertain transition.
+                self.conn.execute("UPDATE reservations SET state = 'uncertain', resolution_note = %s"
+                                  " WHERE id = %s AND state = 'reserved'",
                                   (f"held by an abandoned attempt; marked uncertain by {self.worker_id}", o["id"]))
             n_unc = self.conn.execute("SELECT count(*) AS n FROM reservations WHERE run_id = %s AND state = 'uncertain'",
                                       (run_id,)).fetchone()["n"]

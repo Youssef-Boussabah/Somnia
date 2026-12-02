@@ -103,9 +103,9 @@ def test_upgrade_keeps_foundation_data_and_enforces_new_invariants(foundation_db
     digest_before = skill_set_export_digest(export_skill_set(conn, set_v1))
     env_before = budget.envelope_status(conn, legacy_run["envelope_id"])
 
-    assert migrate(conn) == [2, 3]
+    assert migrate(conn) == [2, 3, 4]
     assert migrate(conn) == []
-    assert [(s["version"], s["state"]) for s in status(conn)] == [(1, "ok"), (2, "ok"), (3, "ok")]
+    assert [(s["version"], s["state"]) for s in status(conn)] == [(1, "ok"), (2, "ok"), (3, "ok"), (4, "ok")]
 
     # Existing records still export identically and verify offline.
     exp = export_skill_set(conn, set_v1)
@@ -162,7 +162,7 @@ def test_upgrade_refuses_foundation_data_that_crosses_projects(foundation_db):
                  (active_skill_set_id(conn, b), sv["skill_id"], sv["skill_version_id"], g))
     with pytest.raises(ActivationInvariantViolation, match="cross a project boundary"), translating():
         migrate(conn)
-    assert [(s["version"], s["state"]) for s in status(conn)] == [(1, "ok"), (2, "pending"), (3, "pending")]
+    assert [(s["version"], s["state"]) for s in status(conn)] == [(1, "ok"), (2, "pending"), (3, "pending"), (4, "pending")]
 
 
 @pytest.mark.parametrize("orphan", ["uncertain", "reserved"])
@@ -187,7 +187,7 @@ def test_upgrade_to_0003_stops_safely_on_unresolved_legacy_gateway_hold(foundati
     msg = str(exc.value)
     for instruction in ("stop every", "somnia budget reconcile", str(keys["orphan"]), "somnia db migrate"):
         assert instruction in msg, msg
-    assert [(s["version"], s["state"]) for s in status(conn)] == [(1, "ok"), (2, "ok"), (3, "pending")]
+    assert [(s["version"], s["state"]) for s in status(conn)] == [(1, "ok"), (2, "ok"), (3, "pending"), (4, "pending")]
     assert conn.execute("SELECT to_regclass('somnia.provider_requests') AS t").fetchone()["t"] is None
     assert budget.envelope_status(conn, env) == before  # nothing changed
 
@@ -196,7 +196,7 @@ def test_upgrade_to_0003_stops_safely_on_unresolved_legacy_gateway_hold(foundati
     if orphan == "reserved":
         budget.mark_uncertain(conn, keys["orphan"], note="claimed after lease expiry (pre-0003 drain)")
     budget.reconcile(conn, keys["orphan"], actual_micro=0, note="usage export shows no usage for this window")
-    assert migrate(conn) == [3]
+    assert migrate(conn) == [3, 4]
 
     # Recovery path on 0003: the request is outstanding (no resend) and its remaining charge stays covered.
     assert [r["reservation_id"] for r in budget.outstanding_requests(conn, pid)] == [keys["orphan"]]
@@ -222,7 +222,7 @@ def test_upgrade_to_0003_keeps_cover_for_a_reconciled_legacy_request(foundation_
     art = ArtifactStore(tmp_path / "artifacts")
     pid = create_project(conn, "upgrade-reconciled")
     _, run, keys = _foundation_era_data(conn, art, pid, orphan="reconciled")
-    assert migrate(conn) == [3]
+    assert migrate(conn) == [3, 4]
     assert [r["reservation_id"] for r in budget.outstanding_requests(conn, pid)] == [keys["orphan"]]
     st = budget.envelope_status(conn, run["envelope_id"])
     assert (st["reserved_micro"], st["confirmed_micro"]) == (16_000, 2_318)

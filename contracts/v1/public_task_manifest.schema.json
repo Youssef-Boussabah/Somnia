@@ -1,0 +1,95 @@
+{
+  "additionalProperties": false,
+  "description": "Normative public manifest of a development task (consolidated proposal section 9).",
+  "properties": {
+    "behavioral_contract": {
+      "title": "Behavioral Contract",
+      "type": "string"
+    },
+    "cwd": {
+      "const": "/workspace",
+      "title": "Cwd",
+      "type": "string"
+    },
+    "entrypoint": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "title": "Entrypoint",
+      "type": "array"
+    },
+    "initial_workspace": {
+      "const": "empty",
+      "title": "Initial Workspace",
+      "type": "string"
+    },
+    "input_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Input Sha256",
+      "type": "string"
+    },
+    "interruption_rule": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,95}$",
+      "title": "Interruption Rule",
+      "type": "string"
+    },
+    "objective": {
+      "title": "Objective",
+      "type": "string"
+    },
+    "output_path": {
+      "title": "Output Path",
+      "type": "string"
+    },
+    "partition": {
+      "const": "development",
+      "title": "Partition",
+      "type": "string"
+    },
+    "persistent_scratch": {
+      "const": "state/",
+      "title": "Persistent Scratch",
+      "type": "string"
+    },
+    "root_cluster_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,95}$",
+      "title": "Root Cluster Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "maximum": 2,
+      "minimum": 2,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "submission_path": {
+      "title": "Submission Path",
+      "type": "string"
+    },
+    "task_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,95}$",
+      "title": "Task Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "task_id",
+    "root_cluster_id",
+    "partition",
+    "objective",
+    "input_sha256",
+    "behavioral_contract",
+    "submission_path",
+    "entrypoint",
+    "cwd",
+    "initial_workspace",
+    "output_path",
+    "persistent_scratch",
+    "interruption_rule"
+  ],
+  "title": "PublicTaskManifest",
+  "type": "object"
+}

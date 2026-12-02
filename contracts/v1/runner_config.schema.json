@@ -1,0 +1,98 @@
+{
+  "$defs": {
+    "PromptTemplate": {
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "template_id": {
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,95}$",
+          "title": "Template Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "template_id",
+        "sha256"
+      ],
+      "title": "PromptTemplate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "context_policy": {
+      "const": "terminate_at_limit",
+      "title": "Context Policy",
+      "type": "string"
+    },
+    "harness_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,95}$",
+      "title": "Harness Id",
+      "type": "string"
+    },
+    "in_run_resend": {
+      "const": "forbidden",
+      "title": "In Run Resend",
+      "type": "string"
+    },
+    "max_rejected_tool_requests": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "title": "Max Rejected Tool Requests",
+      "type": "integer"
+    },
+    "max_unparseable_actions": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "title": "Max Unparseable Actions",
+      "type": "integer"
+    },
+    "parser_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,95}$",
+      "title": "Parser Id",
+      "type": "string"
+    },
+    "prompt_templates": {
+      "items": {
+        "$ref": "#/$defs/PromptTemplate"
+      },
+      "minItems": 1,
+      "title": "Prompt Templates",
+      "type": "array"
+    },
+    "renderer_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,95}$",
+      "title": "Renderer Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "maximum": 1,
+      "minimum": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "tool_profile_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Tool Profile Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "harness_id",
+    "renderer_id",
+    "parser_id",
+    "prompt_templates",
+    "tool_profile_sha256",
+    "context_policy",
+    "in_run_resend",
+    "max_unparseable_actions",
+    "max_rejected_tool_requests"
+  ],
+  "title": "RunnerConfig",
+  "type": "object"
+}

@@ -1,5 +1,7 @@
 # Reference runner and independent scoring proposal
 
+> **Superseded where it differs (1 December 2026):** the adopted specification is [reference-execution-spec-v1.md](reference-execution-spec-v1.md) (DECISIONS D063). This B1 draft is kept unchanged below as the historical record; B1's fixtures, task v1 and development records remain valid.
+
 Draft from Assignment B1 for joint review with Claude Code and the research
 coordinator. The draft types below describe proposed messages. The development
 implementation lives under `somnia.dev_eval` and is limited to the trusted

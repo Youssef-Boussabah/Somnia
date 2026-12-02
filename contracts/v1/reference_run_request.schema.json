@@ -1,0 +1,569 @@
+{
+  "$defs": {
+    "ArtifactRef": {
+      "additionalProperties": false,
+      "description": "Content identity is (store, exact-byte SHA-256). No separate artifact id exists.",
+      "properties": {
+        "byte_length": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Byte Length",
+          "type": "integer"
+        },
+        "media_type": {
+          "enum": [
+            "application/json",
+            "text/plain; charset=utf-8",
+            "text/x-python; charset=utf-8",
+            "application/octet-stream"
+          ],
+          "title": "Media Type",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "store": {
+          "enum": [
+            "learner_cas",
+            "evaluator_dev_cas"
+          ],
+          "title": "Store",
+          "type": "string"
+        }
+      },
+      "required": [
+        "store",
+        "sha256",
+        "byte_length",
+        "media_type"
+      ],
+      "title": "ArtifactRef",
+      "type": "object"
+    },
+    "ContainerLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "cpu_millicores": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Cpu Millicores",
+          "type": "integer"
+        },
+        "file_size_bytes": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "File Size Bytes",
+          "type": "integer"
+        },
+        "memory_bytes": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Memory Bytes",
+          "type": "integer"
+        },
+        "open_files": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Open Files",
+          "type": "integer"
+        },
+        "pids": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Pids",
+          "type": "integer"
+        },
+        "tmp_bytes": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Tmp Bytes",
+          "type": "integer"
+        },
+        "workspace_bytes": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Workspace Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "memory_bytes",
+        "cpu_millicores",
+        "pids",
+        "workspace_bytes",
+        "tmp_bytes",
+        "file_size_bytes",
+        "open_files"
+      ],
+      "title": "ContainerLimits",
+      "type": "object"
+    },
+    "DocumentRef": {
+      "additionalProperties": false,
+      "description": "A typed document stored as its exact canonical bytes: the byte digest IS the canonical document digest.",
+      "properties": {
+        "artifact": {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        "canonical_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Canonical Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact",
+        "canonical_sha256"
+      ],
+      "title": "DocumentRef",
+      "type": "object"
+    },
+    "KnowledgeContext": {
+      "additionalProperties": false,
+      "properties": {
+        "export": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArtifactRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "export_digest": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Export Digest"
+        },
+        "mode": {
+          "enum": [
+            "none",
+            "frozen_export"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "rendered": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArtifactRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rendered_tokens": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Rendered Tokens",
+          "type": "integer"
+        },
+        "renderer_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Renderer Sha256"
+        },
+        "selection": {
+          "items": {
+            "$ref": "#/$defs/SelectedMember"
+          },
+          "title": "Selection",
+          "type": "array"
+        },
+        "skill_set_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Skill Set Id"
+        }
+      },
+      "required": [
+        "mode",
+        "skill_set_id",
+        "export",
+        "export_digest",
+        "selection",
+        "renderer_sha256",
+        "rendered",
+        "rendered_tokens"
+      ],
+      "title": "KnowledgeContext",
+      "type": "object"
+    },
+    "ModelBinding": {
+      "additionalProperties": false,
+      "description": "A2 model shape: mock only. Real aliases/snapshots are deferred to A3; no fake revision may appear here.",
+      "properties": {
+        "model_id": {
+          "title": "Model Id",
+          "type": "string"
+        },
+        "provider_id": {
+          "const": "mock",
+          "title": "Provider Id",
+          "type": "string"
+        },
+        "revision": {
+          "const": "mock",
+          "title": "Revision",
+          "type": "string"
+        },
+        "script_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Script Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider_id",
+        "model_id",
+        "revision",
+        "script_sha256"
+      ],
+      "title": "ModelBinding",
+      "type": "object"
+    },
+    "RunLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "container": {
+          "$ref": "#/$defs/ContainerLimits"
+        },
+        "max_input_tokens_per_call": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Max Input Tokens Per Call",
+          "type": "integer"
+        },
+        "max_knowledge_tokens": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Max Knowledge Tokens",
+          "type": "integer"
+        },
+        "max_output_tokens_per_call": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Max Output Tokens Per Call",
+          "type": "integer"
+        },
+        "max_tool_requests": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Max Tool Requests",
+          "type": "integer"
+        },
+        "max_total_output_tokens": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Max Total Output Tokens",
+          "type": "integer"
+        },
+        "max_turns": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Max Turns",
+          "type": "integer"
+        },
+        "run_watchdog_ms": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Run Watchdog Ms",
+          "type": "integer"
+        },
+        "sandbox_wall_ms_total": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Sandbox Wall Ms Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "max_turns",
+        "max_tool_requests",
+        "max_input_tokens_per_call",
+        "max_output_tokens_per_call",
+        "max_total_output_tokens",
+        "max_knowledge_tokens",
+        "sandbox_wall_ms_total",
+        "run_watchdog_ms",
+        "container"
+      ],
+      "title": "RunLimits",
+      "type": "object"
+    },
+    "SelectedMember": {
+      "additionalProperties": false,
+      "properties": {
+        "content_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Hash",
+          "type": "string"
+        },
+        "skill_version_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Skill Version Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "skill_version_id",
+        "content_hash"
+      ],
+      "title": "SelectedMember",
+      "type": "object"
+    },
+    "SubmissionFile": {
+      "additionalProperties": false,
+      "properties": {
+        "encoding": {
+          "enum": [
+            "utf-8",
+            "binary"
+          ],
+          "title": "Encoding",
+          "type": "string"
+        },
+        "max_bytes": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Max Bytes",
+          "type": "integer"
+        },
+        "media_type": {
+          "enum": [
+            "application/json",
+            "text/plain; charset=utf-8",
+            "text/x-python; charset=utf-8",
+            "application/octet-stream"
+          ],
+          "title": "Media Type",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "required": {
+          "title": "Required",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "path",
+        "media_type",
+        "encoding",
+        "max_bytes",
+        "required"
+      ],
+      "title": "SubmissionFile",
+      "type": "object"
+    },
+    "SubmissionSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "files": {
+          "items": {
+            "$ref": "#/$defs/SubmissionFile"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Files",
+          "type": "array"
+        },
+        "total_max_bytes": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Total Max Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "files",
+        "total_max_bytes"
+      ],
+      "title": "SubmissionSpec",
+      "type": "object"
+    },
+    "WorkspaceFile": {
+      "additionalProperties": false,
+      "properties": {
+        "access": {
+          "enum": [
+            "readonly",
+            "writable"
+          ],
+          "title": "Access",
+          "type": "string"
+        },
+        "artifact": {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "artifact",
+        "access"
+      ],
+      "title": "WorkspaceFile",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Solve request, issued by the trusted scheduler and admitted once by the runner. Runner-trusted, not\nsolver-visible: the solver sees only a deterministic rendering of the public task and permitted context.\nProject and envelope are trusted admission parameters, not request fields.",
+  "properties": {
+    "capabilities_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Capabilities Sha256",
+      "type": "string"
+    },
+    "gateway_config_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Gateway Config Sha256",
+      "type": "string"
+    },
+    "image_id": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Image Id"
+    },
+    "knowledge": {
+      "$ref": "#/$defs/KnowledgeContext"
+    },
+    "limits": {
+      "$ref": "#/$defs/RunLimits"
+    },
+    "model": {
+      "$ref": "#/$defs/ModelBinding"
+    },
+    "observation_kind": {
+      "const": "mock_model_development",
+      "title": "Observation Kind",
+      "type": "string"
+    },
+    "partition": {
+      "const": "development",
+      "title": "Partition",
+      "type": "string"
+    },
+    "public_inputs": {
+      "items": {
+        "$ref": "#/$defs/WorkspaceFile"
+      },
+      "title": "Public Inputs",
+      "type": "array"
+    },
+    "public_task_id": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,95}$",
+      "title": "Public Task Id",
+      "type": "string"
+    },
+    "public_task_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Public Task Sha256",
+      "type": "string"
+    },
+    "requested_seed": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Requested Seed"
+    },
+    "run_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "runner_config": {
+      "$ref": "#/$defs/DocumentRef"
+    },
+    "schema_version": {
+      "maximum": 1,
+      "minimum": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "submission": {
+      "$ref": "#/$defs/SubmissionSpec"
+    },
+    "task": {
+      "$ref": "#/$defs/DocumentRef"
+    },
+    "tool_profile": {
+      "$ref": "#/$defs/DocumentRef"
+    },
+    "workspace": {
+      "items": {
+        "$ref": "#/$defs/WorkspaceFile"
+      },
+      "title": "Workspace",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "partition",
+    "observation_kind",
+    "task",
+    "public_task_id",
+    "public_task_sha256",
+    "public_inputs",
+    "workspace",
+    "submission",
+    "tool_profile",
+    "runner_config",
+    "gateway_config_sha256",
+    "model",
+    "limits",
+    "image_id",
+    "capabilities_sha256",
+    "knowledge",
+    "requested_seed"
+  ],
+  "title": "ReferenceRunRequest",
+  "type": "object"
+}
